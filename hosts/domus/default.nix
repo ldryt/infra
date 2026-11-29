@@ -57,7 +57,7 @@
     gdrive = { };
     scratchpad.umask = "0007";
   };
-  boot.kernel.sysctl."fs.fuse.default_request_timeout" = 120;
+  boot.kernel.sysctl."fs.fuse.default_request_timeout" = 0;
 
   fileSystems."/var/lib/rclone/cache" = {
     device = "/dev/mapper/rclone-cache";
