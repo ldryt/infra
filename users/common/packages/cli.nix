@@ -34,7 +34,6 @@
     nix-tree
     restic
     rclone
-    encfs
     ltrace
     file
     zip
