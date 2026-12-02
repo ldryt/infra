@@ -79,7 +79,7 @@ in
     cfg.mediaLocation
   ];
 
-  services.postgresql.package = pkgs.postgresql_14;
+  services.postgresql.package = pkgs.postgresql_18;
   services.postgresqlBackup = {
     enable = true;
     databases = [ "immich" ];
