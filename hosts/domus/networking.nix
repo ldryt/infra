@@ -2,15 +2,12 @@
 {
   networking = {
     hostName = "domus";
-    nameservers = [
-      "76.76.2.0"
-      "76.76.10.0"
-    ];
     enableIPv6 = false;
     useNetworkd = true;
   };
 
-  services.resolved.settings.Resolve.FallbackDNS = "";
+  services.knot-resolver.enable = true;
+  services.resolved.enable = false;
 
   systemd.network = {
     networks."99-ethernet-default-dhcp" = {
