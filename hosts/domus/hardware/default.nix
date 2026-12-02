@@ -16,7 +16,7 @@
 
   # USB-C hub: UAS hangs and unreliable power management.
   boot.kernelParams = [
-    "usb-storage.quirks=7825:a2a4:u,152d:0578:u"
+    "usb-storage.quirks=7825:a2a4:u,152d:0578:u,0bda:9210:u"
     "usbcore.autosuspend=-1"
   ];
 
