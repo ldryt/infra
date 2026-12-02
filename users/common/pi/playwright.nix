@@ -11,8 +11,6 @@
         browser.launchOptions.chromiumSandbox = true;
       }
     ))
-    "--output-mode"
-    "stdout"
   ];
   description = "Use Playwright to inspect or interact with pages. If `web_search` is unavailable, browse with Playwright, not Bash.";
   exposure = "deferred";
