@@ -17,7 +17,7 @@ in
     extraPackages = with pkgs; [
       # TeX
       texlab
-      ltex-ls
+      ltex-ls-plus
       evince
 
       # Rust
@@ -61,6 +61,7 @@ in
     ];
     languages = {
       language-server = {
+        ltex-plus.command = "ltex-ls-plus";
         typescript-language-server = {
           command = "typescript-language-server";
           args = [ "--stdio" ];
@@ -115,7 +116,7 @@ in
           name = "latex";
           language-servers = [
             "texlab"
-            "ltex"
+            "ltex-plus"
           ];
           auto-format = true;
           auto-pairs = {
