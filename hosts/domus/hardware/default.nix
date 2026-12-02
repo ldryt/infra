@@ -14,6 +14,9 @@
   fileSystems."/swap".neededForBoot = true;
   boot.kernel.sysctl."vm.swappiness" = 15;
 
+  powerManagement.cpufreq.max = 1400000;
+  boot.kernel.sysfs.devices.system.cpu.cpufreq.boost = false;
+
   # USB-C hub: UAS hangs and unreliable power management.
   boot.kernelParams = [
     "usb-storage.quirks=7825:a2a4:u,152d:0578:u,0bda:9210:u"
