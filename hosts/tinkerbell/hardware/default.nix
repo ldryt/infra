@@ -131,7 +131,6 @@
     # Lanzaboote currently replaces the systemd-boot module
     # Options from 'config.boot.loader.systemd-boot' are inherited
     loader.systemd-boot.enable = false;
-    initrd.systemd.enable = true;
     lanzaboote = {
       enable = true;
       pkiBundle = "/etc/secureboot";

@@ -121,7 +121,7 @@
   security.acme.acceptTerms = true;
   security.acme.defaults.email = lib.mkForce "security@ldryt.dev";
 
-  # tells rspamd to use kresd
+  services.knot-resolver.enable = true;
   services.rspamd.locals."options.inc".text = ''
     dns {
       nameserver = "127.0.0.1";

@@ -8,13 +8,13 @@
       url = "github:alacritty/alacritty-theme";
       flake = false;
     };
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-master.url = "github:nixos/nixpkgs/master";
     nixpkgs-pie.url = "git+https://gitlab.cri.epita.fr/forge/infra/nixpie.git";
     home-manager-unstable.url = "github:nix-community/home-manager";
     home-manager = {
-      url = "github:nix-community/home-manager/release-26.05";
+      url = "github:nix-community/home-manager/release-26.11";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     sops-nix = {
@@ -48,7 +48,7 @@
     pi.url = "github:earendil-works/pi/stable";
     nixos-hardware.url = "github:NixOS/nixos-hardware/master";
     impermanence.url = "github:nix-community/impermanence";
-    mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.05";
+    mailserver.url = "gitlab:simple-nixos-mailserver/nixos-mailserver/nixos-26.11";
   };
   outputs =
     {
