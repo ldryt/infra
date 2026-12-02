@@ -67,7 +67,7 @@
       "nodev"
       "nosuid"
       "nofail"
-      "x-systemd.device-timeout=30s"
+      "x-systemd.device-timeout=120s"
     ];
   };
 
