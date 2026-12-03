@@ -33,6 +33,6 @@ module "deploy" {
     } : {}
   )
 
-  debug_logging   = true
+  debug_logging   = false
   build_on_remote = true
 }
