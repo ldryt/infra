@@ -24,9 +24,7 @@
     enable = true;
     write = true;
     trusted = true;
-    keys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIEwlnngGBuco81UaOZZTmNfKuoe82MMNDWPKM1jFOb/M nix-cache@gha"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAID8BgnNMkYkopvySMTAxBSIMw+LNh51Bxf5r8ni711tD nix-cache@tinkerbell"
-    ];
   };
+
+  users.users.nix-ssh.openssh.authorizedKeys.keyFiles = [ ../ssh/nix-ssh.pub ];
 }

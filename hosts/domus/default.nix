@@ -99,6 +99,8 @@
     '';
   };
 
+  programs.ssh.knownHostsFiles = [ ./ssh/known_hosts ];
+
   services.openssh.ports = [
     22
     34971

@@ -151,7 +151,7 @@ in
                   repo.extraOptions
                   ++
                     optional (!isRclone)
-                      "sftp.command='ssh ${host.url} -p ${toString host.port} -i ${host.sshKey} -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -s sftp'";
+                      "sftp.command='ssh ${host.url} -p ${toString host.port} -i ${host.sshKey} -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -s sftp'";
               }
             )
           ) (filter (name: cfg.hosts.${name}.enable or false) repo.hosts)

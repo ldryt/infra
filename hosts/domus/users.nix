@@ -12,21 +12,18 @@
     };
   };
 
-  ldryt-infra.users.colon = {
-    enable = true;
-    authorizedKeys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIDkuAH3XI/M3jqbK+TNrWuG9/9w565xxICD6CJeuOqrK terraform@infra"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIHlbB0gz194Jq9LSwI2OvsLcA+LgIQMWS2dNNhapaA8K ldryt@tinkerbell"
-    ];
-  };
+  ldryt-infra.users.colon.enable = true;
+  users.users.colon.openssh.authorizedKeys.keyFiles = [ ./ssh/colon.pub ];
 
-  ldryt-infra.users.ldryt-remote = {
-    enable = true;
-    authorizedKeys = [
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICrWMEQNYGGplLSHZrVitRpUHnfH4yThgVNFdIDdMUyG ldryt@tinkerbell"
-      "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIICltEAPhmFGXWvRXpN+1PRAwaTj85L4QlLHwvkw//v ldryt@rosetta"
-    ];
-  };
+  services.openssh.extraConfig = ''
+    Match User colon
+        DisableForwarding no
+        AllowTcpForwarding local
+    Match All
+  '';
+
+  ldryt-infra.users.ldryt-remote.enable = true;
+  users.users.ldryt.openssh.authorizedKeys.keyFiles = [ ./ssh/ldryt.pub ];
 
   sops.secrets."users/ldryt/hashedPassword".neededForUsers = true;
   users.users.ldryt = {

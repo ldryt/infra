@@ -36,6 +36,12 @@
   diff: false
   tags: secrets
 
+- name: Install pinned domus SSH host key
+  ansible.builtin.copy:
+    src: "{{ inventory_dir }}/../hosts/domus/ssh/known_hosts"
+    dest: /etc/restic/known_hosts
+    mode: '0644'
+
 - name: Install backup services
   ansible.builtin.template:
     src: restic-backups.service.j2

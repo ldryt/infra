@@ -17,7 +17,7 @@ Environment=RESTIC_REPOSITORY=rclone:{{ item.value.rclone_remote }}:restic-repo-
 Environment=RCLONE_CONFIG={{ restic_rclone_config }}
 {% else %}
 Environment=RESTIC_REPOSITORY=sftp:{{ item.value.url }}:restic-repo-{{ restic_repo }}
-Environment="SFTP_COMMAND=sftp.command=ssh {{ item.value.url }} -p {{ item.value.port }} -i /etc/restic/ssh-key -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -s sftp"
+Environment="SFTP_COMMAND=sftp.command=ssh {{ item.value.url }} -p {{ item.value.port }} -i /etc/restic/ssh-key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/restic/known_hosts -s sftp"
 {% endif %}
 Environment=RESTIC_PASSWORD_FILE=/etc/restic/password
 Environment=RESTIC_CACHE_DIR={{ restic_cache_directory }}
