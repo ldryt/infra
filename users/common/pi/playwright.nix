@@ -1,4 +1,5 @@
 {
+  config,
   lib,
   pkgs,
   ...
@@ -10,6 +11,8 @@
       "--headless"
       "--isolated"
       "--sandbox"
+      "--output-dir"
+      "${config.xdg.cacheHome}/playwright-mcp"
       "--config"
       (pkgs.writeText "playwright-mcp-config.json" (
         builtins.toJSON {
@@ -17,7 +20,7 @@
         }
       ))
     ];
-    description = "Use Playwright to inspect or interact with pages. If `web_search` is unavailable, browse with Playwright, not Bash.";
+    description = "Open specific pages to verify their contents or interact with them.";
     exposure = "deferred";
     toolExposure = {
       "*" = "hidden";
@@ -38,4 +41,8 @@
       "browser_wait_for"
     ] (_: "deferred");
   };
+
+  xdg.configFile."user-tmpfiles.d/playwright-mcp.conf".text = ''
+    d "${config.xdg.cacheHome}/playwright-mcp" 0700 - - 7d -
+  '';
 }
