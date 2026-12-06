@@ -23,6 +23,12 @@
   tasks:
     - name: Configure host
       block:
+        - name: Pause keyring sync timer
+          ansible.builtin.systemd_service:
+            name: archlinux-keyring-wkd-sync.timer
+            state: stopped
+          tags: always
+
         - name: Make root writable
           ansible.builtin.command: /usr/bin/rw
           changed_when: false
@@ -40,17 +46,16 @@
           ansible.builtin.import_role:
             name: restic
       always:
-        - name: Close write window
+        - name: Restore read-only root
+          ansible.builtin.command: /usr/bin/ro
+          changed_when: false
           tags: always
-          block:
-            - name: Stop keyring sync
-              ansible.builtin.systemd_service:
-                name: archlinux-keyring-wkd-sync.service
-                state: stopped
-          always:
-            - name: Restore read-only root
-              ansible.builtin.command: /usr/bin/ro
-              changed_when: false
+
+        - name: Resume keyring sync timer
+          ansible.builtin.systemd_service:
+            name: archlinux-keyring-wkd-sync.timer
+            state: started
+          tags: always
 
     - name: Apply service changes
       ansible.builtin.meta: flush_handlers
