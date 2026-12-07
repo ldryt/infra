@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }:
 let
@@ -67,9 +68,27 @@ in
       MST = mkSaeWifi "$MST_SSID" "$MST_PWD";
       rosetta = mkWifi "rosetta" "$ROSETTA_PWD";
       tp420ia = mkWifi "tp420ia" "$TP420IA_PWD";
-      IONIS = mkEapWifi "IONIS" "$eduroam_ID" "$eduroam_PWD";
-      # Eduroam = mkEapWifi "Eduroam" "$eduroam_ID" "$eduroam_PWD";
-      # eduroam = mkEapWifi "eduroam" "$eduroam_ID" "$eduroam_PWD";
-    };
+    }
+    //
+      lib.genAttrs
+        [
+          "IONIS"
+          "Eduroam"
+          "eduroam"
+        ]
+        (
+          ssid:
+          lib.recursiveUpdate (mkEapWifi ssid "$eduroam_ID" "$eduroam_PWD") {
+            "802-1x" = {
+              ca-cert = toString (
+                pkgs.fetchurl {
+                  url = "https://letsencrypt.org/certs/gen-y/root-yr.pem";
+                  hash = "sha256-2KNL+132tKBZKwqc1rO5qTNb1DHLKsMiQ6spjLoky/I=";
+                }
+              );
+              domain-match = "wifi.ionis-group.com";
+            };
+          }
+        );
   };
 }

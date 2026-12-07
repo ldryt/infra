@@ -8,37 +8,20 @@ let
     in
     "${substring 0 8 h}-${substring 8 4 h}-${substring 12 4 h}-${substring 16 4 h}-${substring 20 12 h}";
 in
-{
+rec {
   mkWifi = ssid: psk: {
     connection = {
       id = ssid;
       uuid = nameToUuid ssid;
       type = "wifi";
     };
-    wifi = {
-      mode = "infrastructure";
-      inherit ssid;
-    };
+    wifi = { inherit ssid; };
     wifi-security = {
       key-mgmt = "wpa-psk";
       inherit psk;
     };
   };
-  mkSaeWifi = ssid: psk: {
-    connection = {
-      id = ssid;
-      uuid = nameToUuid ssid;
-      type = "wifi";
-    };
-    wifi = {
-      mode = "infrastructure";
-      inherit ssid;
-    };
-    wifi-security = {
-      key-mgmt = "sae";
-      inherit psk;
-    };
-  };
+  mkSaeWifi = ssid: psk: lib.recursiveUpdate (mkWifi ssid psk) { wifi-security.key-mgmt = "sae"; };
   mkEapWifi = ssid: id: pass: {
     "802-1x" = {
       eap = "peap";
@@ -51,14 +34,8 @@ in
       uuid = nameToUuid ssid;
       type = "wifi";
     };
-    wifi = {
-      mode = "infrastructure";
-      inherit ssid;
-    };
-    wifi-security = {
-      auth-alg = "open";
-      key-mgmt = "wpa-eap";
-    };
+    wifi = { inherit ssid; };
+    wifi-security.key-mgmt = "wpa-eap";
   };
   mkWireguard =
     {
