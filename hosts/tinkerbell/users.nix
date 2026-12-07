@@ -54,35 +54,4 @@
     };
   };
   nix.settings.trusted-users = [ config.users.users.ldryt.name ];
-
-  ldryt-infra.persist.users.ldryt = {
-    directories = [
-      "Documents"
-      "Downloads"
-      "Music"
-      "Pictures"
-      "Videos"
-      "Sync"
-      ".ssh"
-      ".local/state"
-      ".local/share"
-      ".config"
-      ".thunderbird"
-      ".terraform.d"
-      ".cache"
-      ".parsec"
-      ".parsec-persistent"
-      ".gnupg"
-      {
-        directory = ".pi/agent";
-        mode = "0700";
-      }
-      "STM32Cube"
-      "STM32CubeIDE"
-      ".stm32cubemx"
-      ".stmcube"
-      ".stmcufinder"
-      ".vagrant.d"
-    ];
-  };
 }

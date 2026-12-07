@@ -1,5 +1,7 @@
-{ ... }:
+{ osConfig, ... }:
 {
+  home.persistence.${osConfig.ldryt-infra.persist.path}.directories = [ ".thunderbird" ];
+
   programs.thunderbird = {
     enable = true;
     settings = {

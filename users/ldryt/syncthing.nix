@@ -1,7 +1,9 @@
-{ config, ... }:
+{ config, osConfig, ... }:
 {
   sops.secrets."services/syncthing/key" = { };
   sops.secrets."services/syncthing/cert" = { };
+
+  home.persistence.${osConfig.ldryt-infra.persist.path}.directories = [ "Sync" ];
 
   # workaround to avoid syncthing-init.service dependency failure on boot
   systemd.user.services."syncthing".Unit.After = [ "sops-nix.service" ];

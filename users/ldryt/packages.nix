@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ osConfig, pkgs, ... }:
 {
   imports = [ ./keypassxc.nix ];
 
@@ -13,5 +13,10 @@
     libreoffice
     digikam
     prismlauncher
+  ];
+
+  home.persistence.${osConfig.ldryt-infra.persist.path}.directories = [
+    ".parsec"
+    ".parsec-persistent"
   ];
 }
