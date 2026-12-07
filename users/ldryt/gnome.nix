@@ -27,7 +27,7 @@
         event-sounds = false;
       };
       "org/gnome/settings-daemon/plugins/power" = {
-        power-button-action = "nothing"; # managed by systemd-logind
+        power-button-action = "suspend";
       };
       "org/gnome/shell" = {
         enabled-extensions = [
