@@ -4,7 +4,7 @@
     ../common/bash.nix
     ../common/vim.nix
     ../common/packages/cli.nix
-    ../common/pi/notify.nix
+    ../common/pi
   ];
 
   programs.home-manager.enable = true;
