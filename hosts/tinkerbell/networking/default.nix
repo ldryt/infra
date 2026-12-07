@@ -2,7 +2,7 @@
 {
   imports = [
     ./nmprofiles.nix
-    ../../../modules/nextdns.nix
+    ../../../modules/dnsproxy.nix
   ];
 
   ldryt-infra.persist.files = [
