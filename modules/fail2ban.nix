@@ -37,7 +37,7 @@
       };
       "sshd".settings = {
         mode = "aggressive";
-        backend = "systemd";
+        backend = "systemd[rotated=true]";
       };
       "postfix".settings = {
         mode = "aggressive";
