@@ -8,7 +8,6 @@
     ./locales.nix
     ./programs.nix
 
-    ./services/virtualbox.nix
     ./services/docker.nix
     ./services/libvirt.nix
 
