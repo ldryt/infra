@@ -37,6 +37,8 @@
     HibernateDelaySec = "30m";
   };
 
+  systemd.tmpfiles.rules = [ "w /sys/power/image_size - - - - 0" ];
+
   services.upower = {
     enable = true;
     percentageLow = 20;
