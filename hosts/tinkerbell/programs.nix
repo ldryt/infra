@@ -6,11 +6,6 @@
     enable = true;
     package = pkgs.gnomeExtensions.gsconnect;
   };
-  programs.gnupg.agent = {
-    enable = true;
-    enableSSHSupport = true;
-  };
-  services.gnome.gcr-ssh-agent.enable = false;
   security.pam.loginLimits = [
     {
       domain = "@users";
@@ -28,8 +23,6 @@
     "x-scheme-handler/unknown" = "zen-beta.desktop";
   };
   environment.systemPackages = with pkgs; [
-    gnupg
-    pinentry-curses
     screen
     vault
     bc
