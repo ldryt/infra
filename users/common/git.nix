@@ -31,12 +31,23 @@
     };
     includes = [
       {
-        contents.user.email = "lucas.ladreyt@epita.fr";
-        condition = "hasconfig:remote.*.url:*@*.epita.fr:**/**";
+        contents = {
+          gpg.format = "ssh";
+          user.signingKey = "~/.ssh/ldryt@github__sign.pem";
+          commit.gpgSign = true;
+        };
+        condition = "hasconfig:remote.*.url:git@github.com:*/*";
       }
       {
-        contents.user.email = "lucas.ladreyt@obspm.fr";
-        condition = "hasconfig:remote.*.url:*@*.obspm.fr:**/**";
+        contents = {
+          gpg.format = "ssh";
+          user = {
+            email = "lucas.ladreyt@epita.fr";
+            signingKey = "~/.ssh/lucas.ladreyt@epita__sign.pem";
+          };
+          commit.gpgSign = true;
+        };
+        condition = "hasconfig:remote.*.url:*@*.epita.fr:**/**";
       }
     ];
   };
