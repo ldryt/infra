@@ -40,33 +40,26 @@ rec {
   mkWireguard =
     {
       name,
-      ipv4Address ? null,
+      ipv4Address,
       ipv6Address ? null,
       privateKey,
       peerPubKey,
       endpoint,
-      allowedIPs ? "0.0.0.0/0;",
-      presharedKey ? null,
-      mtu ? "1420",
-      autoconnect ? false,
+      allowedIPs,
+      presharedKey,
+      mtu,
     }:
     {
       connection = {
         id = name;
         interface-name = name;
         type = "wireguard";
-        inherit autoconnect;
+        autoconnect = false;
       };
-      ipv4 =
-        if ipv4Address != null then
-          {
-            address1 = ipv4Address;
-            method = "manual";
-          }
-        else
-          {
-            method = "disabled";
-          };
+      ipv4 = {
+        address1 = ipv4Address;
+        method = "manual";
+      };
       ipv6 =
         if ipv6Address != null then
           {
@@ -84,15 +77,8 @@ rec {
       "wireguard-peer.${peerPubKey}" = {
         allowed-ips = allowedIPs;
         inherit endpoint;
-      }
-      // (
-        if presharedKey != null then
-          {
-            preshared-key = presharedKey;
-            preshared-key-flags = "0";
-          }
-        else
-          { }
-      );
+        preshared-key = presharedKey;
+        preshared-key-flags = "0";
+      };
     };
 }

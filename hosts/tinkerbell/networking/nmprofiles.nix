@@ -37,17 +37,6 @@ in
         presharedKey = "$wg_ORY_PRESHARED_KEY";
         mtu = "1360";
       };
-      wg_AMS = mkWireguard {
-        name = "wg_AMS";
-        ipv4Address = "10.129.91.56/32";
-        ipv6Address = "fd7d:76ee:e68f:a993:e8c:b8cd:a814:4024/128";
-        privateKey = "$wg_AMS_PRIVATE_KEY";
-        peerPubKey = "PyLCXAQT8KkM4T+dUsOQfn+Ub3pGxfGlxkIApuig+hk=";
-        endpoint = "$wg_AMS_ENDPOINT";
-        allowedIPs = "0.0.0.0/0;::/0";
-        presharedKey = "$wg_AMS_PRESHARED_KEY";
-        mtu = "1320";
-      };
       LYS = mkWifi "$LYS_SSID" "$LYS_PWD" // {
         ipv4 = {
           method = "auto";
@@ -69,6 +58,29 @@ in
       rosetta = mkWifi "rosetta" "$ROSETTA_PWD";
       tp420ia = mkWifi "tp420ia" "$TP420IA_PWD";
     }
+    //
+      lib.mapAttrs
+        (
+          name: region:
+          mkWireguard {
+            inherit name;
+            ipv4Address = "10.129.91.56/32";
+            ipv6Address = "fd7d:76ee:e68f:a993:e8c:b8cd:a814:4024/128";
+            privateKey = "$wg_AMS_PRIVATE_KEY";
+            presharedKey = "$wg_AMS_PRESHARED_KEY";
+            peerPubKey = "PyLCXAQT8KkM4T+dUsOQfn+Ub3pGxfGlxkIApuig+hk=";
+            endpoint = "${region}.vpn.airdns.org:1637";
+            allowedIPs = "0.0.0.0/0;::/0";
+            mtu = "1320";
+          }
+        )
+        {
+          wg_CH = "ch";
+          wg_DE = "de";
+          wg_EU = "europe";
+          wg_NL = "nl";
+          wg_SE = "se";
+        }
     //
       lib.genAttrs
         [
