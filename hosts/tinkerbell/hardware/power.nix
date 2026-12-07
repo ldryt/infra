@@ -23,7 +23,7 @@
   ];
 
   systemd.sleep.settings.Sleep = {
-    HibernateDelaySec = "30m";
+    HibernateDelaySec = "1h";
   };
 
   systemd.tmpfiles.rules = [ "w /sys/power/image_size - - - - 0" ];
