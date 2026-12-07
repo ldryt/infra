@@ -40,13 +40,12 @@
     '')
   ];
 
-  home.file.".pi/agent/skills/email/SKILL.md".text = ''
+  home.file.".pi/agent/skills/notify/SKILL.md".text = ''
     ---
-    name: email
-    description: Send an email notification.
+    name: notify
+    description: Use when asked to notify or email the user.
     ---
 
-    Sends a notification to the user.
     Usage: `printf '%s\n' 'Message body' | notify 'Subject'`.
   '';
 }
