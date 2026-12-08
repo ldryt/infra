@@ -5,6 +5,12 @@
   ...
 }:
 {
+  home.file.".pi/agent/APPEND_SYSTEM.md".text = ''
+    ## Checking sources
+
+    If checking online could change the answer, use `web_search` for links unless I gave you a URL. Use Playwright to see what the page shows. Use `curl` for raw files, APIs, status codes, and redirects; show only the lines or fields you need. Say what you couldn't verify.
+  '';
+
   ldryt-infra.pi.mcpServers.playwright = {
     command = lib.getExe pkgs.playwright-mcp;
     args = [
