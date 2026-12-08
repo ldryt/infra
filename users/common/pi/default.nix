@@ -7,6 +7,7 @@
 {
   imports = [
     ./hashline
+    ./long-tasks.nix
     ./mcp.nix
     ./notify.nix
     ./playwright.nix
