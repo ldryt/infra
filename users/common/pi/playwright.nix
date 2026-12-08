@@ -35,6 +35,7 @@
       "browser_click"
       "browser_close"
       "browser_fill_form"
+      "browser_find"
       "browser_hover"
       "browser_navigate"
       "browser_navigate_back"
