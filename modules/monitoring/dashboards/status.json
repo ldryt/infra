@@ -908,6 +908,37 @@
           "options": { "legend": { "showLegend": false } }
         }
       ]
+    },
+    {
+      "id": 79,
+      "title": "ArchiveTeam",
+      "type": "row",
+      "collapsed": true,
+      "gridPos": { "x": 0, "y": 48, "w": 24, "h": 1 },
+      "panels": [
+        {
+          "id": 80,
+          "title": "Disk used",
+          "type": "timeseries",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 0, "y": 49, "w": 12, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "node_filesystem_size_bytes{job=\"nodes\",mountpoint=\"/mnt/archiveteam\"} - node_filesystem_free_bytes{job=\"nodes\",mountpoint=\"/mnt/archiveteam\"}", "legendFormat": "{{instance}}", "range": true, "instant": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "bytes", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] }
+        },
+        {
+          "id": 81,
+          "title": "Warrior bandwidth",
+          "type": "timeseries",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 12, "y": 49, "w": 12, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "8 * rate(archiveteam_network_bytes_total{job=\"nodes\"}[5m])", "legendFormat": "{{instance}} {{direction}}", "range": true, "instant": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "bps", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] }
+        }
+      ]
     }
   ]
 }

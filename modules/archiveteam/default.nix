@@ -1,5 +1,7 @@
 { lib, ... }:
 {
+  imports = [ ./monitoring.nix ];
+
   virtualisation.podman.enable = true;
   virtualisation.oci-containers = {
     backend = lib.mkDefault "podman";
