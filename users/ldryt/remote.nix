@@ -12,6 +12,7 @@
   programs.tmux = {
     enable = true;
     extraConfig = ''
+      set -s set-clipboard on
       set -g extended-keys on
       set -g extended-keys-format csi-u
       bind-key -n PageUp if-shell -F '#{alternate_on}' 'send-keys PageUp' 'copy-mode -eu'
