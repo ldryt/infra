@@ -29,6 +29,7 @@
     ../../modules/openssh.nix
     ../../modules/nix-settings.nix
     ../../modules/fail2ban.nix
+    ../../modules/archiveteam
     ../../modules/syncthing-relay
     ../../modules/snowflake-proxy.nix
     ../../modules/podman.nix

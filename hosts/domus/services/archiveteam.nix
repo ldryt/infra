@@ -1,7 +1,4 @@
 { config, ... }:
-let
-  workDir = "/mnt/archiveteam/projects";
-in
 {
   fileSystems."/mnt/archiveteam" = {
     device = "/dev/mapper/archiveteam";
@@ -15,22 +12,10 @@ in
     ];
   };
 
-  virtualisation.oci-containers.containers.archiveteam-warrior = {
-    image = "atdr.meo.ws/archiveteam/warrior-dockerfile";
-    pull = "newer";
-    environment = {
-      CONCURRENT_ITEMS = "6";
-      DOWNLOADER = "ldryt";
-      SELECTED_PROJECT = "auto";
-    };
-    ports = [ "127.0.0.1:8001:8001" ];
-    volumes = [
-      "archiveteam-warrior-projects:/home/warrior/projects"
-      "${workDir}:/home/warrior/data/projects"
-    ];
+  virtualisation.oci-containers.containers.archiveteam-warrior.environment = {
+    CONCURRENT_ITEMS = "6";
+    DOWNLOADER = "ldryt";
   };
-
-  systemd.services.podman-archiveteam-warrior.unitConfig.RequiresMountsFor = [ workDir ];
 
   services.nginx.virtualHosts.${config.ldryt-infra.dns.records.archiveteam} = {
     enableACME = true;
