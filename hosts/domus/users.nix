@@ -18,7 +18,8 @@
   services.openssh.extraConfig = ''
     Match User colon
         DisableForwarding no
-        AllowTcpForwarding local
+        AllowTcpForwarding yes
+        GatewayPorts no
     Match All
   '';
 
