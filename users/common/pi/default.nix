@@ -6,12 +6,14 @@
 }:
 {
   imports = [
+    ./check-sources.nix
     ./hashline
-    ./long-tasks.nix
     ./mcp.nix
+    ./nix-tools.nix
     ./notify.nix
     ./playwright.nix
     ./subscription-usage
+    ./task-files.nix
     ./web-search
   ];
 
