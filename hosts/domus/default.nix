@@ -22,6 +22,7 @@
     ./services/restic-sftp-host.nix
     ./services/harmonia.nix
     ./services/mirrors.nix
+    ./services/tor-bridge.nix
 
     ../../modules/monitoring/server.nix
     ../../modules/nginx.nix
