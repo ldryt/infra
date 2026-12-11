@@ -21,6 +21,7 @@
     ./services/syncthing.nix
     ./services/restic-sftp-host.nix
     ./services/harmonia.nix
+    ./services/mirrors.nix
 
     ../../modules/monitoring/server.nix
     ../../modules/nginx.nix

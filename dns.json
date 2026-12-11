@@ -91,6 +91,10 @@
     "nix-cache": [
       "nix-cache",
       "domus"
+    ],
+    "mirrors": [
+      "mirrors",
+      "domus"
     ]
   },
   "lucasladreyt.eu": {
