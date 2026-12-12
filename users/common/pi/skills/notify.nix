@@ -25,20 +25,7 @@
     '';
   };
 
-  home.packages = [
-    (pkgs.writeShellScriptBin "notify" ''
-      set -eo pipefail
-      subject="''${1:?Usage: notify SUBJECT < body.txt}"
-      subject="''${subject//[$'\r\n']/ }"
-      origin="$(${pkgs.coreutils}/bin/id -un)@$HOSTNAME"
-      origin="''${origin//[^a-zA-Z0-9@._-]/_}"
-
-      {
-        printf 'From: "%s" <"pi+%s"@ldryt.dev>\nSubject: %s\n\n' "$origin" "$origin" "$subject"
-        ${pkgs.coreutils}/bin/cat
-      } | ${pkgs.msmtp}/bin/msmtp --account=pi -- ldryt@ldryt.dev
-    '')
-  ];
+  home.packages = [ (pkgs.callPackage ../tools/notify.nix { }) ];
 
   home.file.".pi/agent/skills/notify/SKILL.md".text = ''
     ---

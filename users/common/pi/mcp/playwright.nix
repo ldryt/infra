@@ -5,6 +5,8 @@
   ...
 }:
 {
+  imports = [ ./default.nix ];
+
   ldryt-infra.pi.mcpServers.playwright = {
     command = lib.getExe pkgs.playwright-mcp;
     args = [

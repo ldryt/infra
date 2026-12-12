@@ -6,15 +6,12 @@
 }:
 {
   imports = [
-    ./check-sources.nix
-    ./hashline
-    ./mcp.nix
-    ./nix-tools.nix
-    ./notify.nix
-    ./playwright.nix
-    ./subscription-usage
-    ./task-files.nix
-    ./web-search
+    ./packages/hashline
+    ./packages/subscription-usage
+    ./skills/check-sources.nix
+    ./skills/nix-tools.nix
+    ./skills/notify.nix
+    ./skills/task-files.nix
   ];
 
   home.sessionVariables.PI_OFFLINE = "1";
