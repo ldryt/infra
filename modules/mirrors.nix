@@ -114,9 +114,12 @@ in
     ))
   ];
 
+  services.nginx.commonHttpConfig = "log_format mirror_bytes '$body_bytes_sent';";
+
   services.nginx.virtualHosts.${host} = {
     forceSSL = true;
     enableACME = true;
+    extraConfig = "access_log syslog:server=unix:/run/systemd/journal/dev-log,tag=mirror_bytes,nohostname mirror_bytes;";
     locations = {
       "/".return = "404";
       "/archlinux/".root = root;
