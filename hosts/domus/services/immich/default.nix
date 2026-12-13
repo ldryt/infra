@@ -67,7 +67,7 @@ in
     passwordFile = config.sops.secrets."backups/restic/repos/immich/password".path;
     paths = [
       cfg.mediaLocation
-      config.services.postgresqlBackup.location
+      "${config.services.postgresqlBackup.location}/immich.sql.gz"
     ];
     backupPrepareCommand = "${pkgs.systemd}/bin/systemctl start postgresqlBackup-immich.service";
   };
