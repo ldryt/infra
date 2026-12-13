@@ -160,8 +160,9 @@ in
     );
 
     systemd.services = mapAttrs' (
-      name: _:
+      name: backup:
       nameValuePair "restic-backups-${name}" {
+        unitConfig.RequiresMountsFor = filter (hasPrefix "/") (defaultTo [ ] backup.paths);
         serviceConfig = {
           Restart = "on-failure";
           RestartSec = "5min";
