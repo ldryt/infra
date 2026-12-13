@@ -15,28 +15,6 @@
     gnome-console
   ];
   programs.nautilus-open-any-terminal.enable = true;
-  programs.dconf.profiles.user.databases = [
-    {
-      settings."com/github/stunkymonkey/nautilus-open-any-terminal".terminal = "ghostty";
-      lockAll = false;
-    }
-  ];
-
-  xdg.terminal-exec = {
-    enable = true;
-    settings.GNOME = [ "com.mitchellh.ghostty.desktop" ];
-  };
-  xdg.mime.defaultApplications = {
-    "inode/directory" = "org.gnome.Nautilus.desktop";
-    "application/pdf" = "org.gnome.Papers.desktop";
-    "text/plain" = "org.gnome.TextEditor.desktop";
-    "image/jpeg" = "org.gnome.Loupe.desktop";
-    "image/png" = "org.gnome.Loupe.desktop";
-    "image/webp" = "org.gnome.Loupe.desktop";
-    "video/mp4" = "org.gnome.Showtime.desktop";
-    "video/quicktime" = "org.gnome.Showtime.desktop";
-    "video/x-matroska" = "org.gnome.Showtime.desktop";
-  };
 
   security.rtkit.enable = true;
   services.pipewire = {

@@ -10,15 +10,6 @@
       value = 1;
     }
   ];
-  xdg.mime.defaultApplications = {
-    "text/html" = "zen-beta.desktop";
-    "application/xhtml+xml" = "zen-beta.desktop";
-    "x-scheme-handler/http" = "zen-beta.desktop";
-    "x-scheme-handler/https" = "zen-beta.desktop";
-    "x-scheme-handler/about" = "zen-beta.desktop";
-    "x-scheme-handler/mailto" = "net.donnybeelo.Convey.desktop";
-    "x-scheme-handler/unknown" = "zen-beta.desktop";
-  };
   environment.systemPackages = with pkgs; [
     screen
     vault

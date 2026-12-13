@@ -5,9 +5,15 @@
   xdg.configFile."autostart/convey-autostart.desktop".source =
     "${pkgs.convey}/share/applications/convey-autostart.desktop";
 
+  xdg.terminal-exec = {
+    enable = true;
+    settings.GNOME = [ "com.mitchellh.ghostty.desktop" ];
+  };
+
   dconf = {
     enable = true;
     settings = {
+      "com/github/stunkymonkey/nautilus-open-any-terminal".terminal = "ghostty";
       "net/donnybeelo/Convey".run-in-background = true;
       "org/gnome/desktop/peripherals/touchpad" = {
         tap-to-click = true;
