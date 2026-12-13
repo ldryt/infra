@@ -17,18 +17,28 @@
     description: Use to verify facts against sources outside the project.
     ---
 
-    A supplied URL MUST be checked directly. Otherwise, `web_search` SHOULD be used to find the original source.
-    Open the original source before relying on a search result.
-    The answer SHOULD link to the sources used and say what remains unverified.
+    Use `web_search` to find source links. Its generated summary MUST NOT be
+    used as evidence, even if it cites sources.
+
+    Supplied URLs MUST be opened directly. Read the relevant part of the
+    original source before relying on it. Passing a URL to `web_search` does
+    not count as opening it.
+
+    The answer SHOULD link to the sources consulted.
+
+    The answer SHOULD identify claims that remain unverified.
 
     ## Web
 
-    - Use `curl` for API calls and status checks.
-    - Use `pi-capture-url <URL>` to keep a copy of a static source.
-    - Use Playwright when the page needs rendering or interaction.
+    - Playwright SHOULD be used for HTML pages. Find it with `tool_search`.
+    - Use `curl` for API requests and HTTP status checks.
+    - Use `pi-capture-url <URL>` to save a copy of a static page.
 
     ## Repositories
 
-    Repositories MAY be cloned, checked out, or downloaded into a session subfolder from `pi-task-dir repo-<label>`.
+    Source code SHOULD be inspected with `read` and `grep`, not `curl`.
+
+    Repositories MAY be cloned, checked out, or downloaded into a session
+    subfolder created with `pi-task-dir repo-<label>`.
   '';
 }
