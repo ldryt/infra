@@ -102,14 +102,7 @@ in
               targets = [ "${monitoring.listenAddress}:${toString endpoint.port}" ];
               labels.instance = config.networking.hostName;
             }
-          ]
-          ++ lib.optional (job_name == "nodes") {
-            targets = [ "192.168.1.3:${toString common.ports.nodeExporter}" ];
-            labels = {
-              instance = "clank";
-              alert_host_down = "true";
-            };
-          };
+          ];
         }
         // lib.optionalAttrs (endpoint.scrapeInterval != null) {
           scrape_interval = endpoint.scrapeInterval;
