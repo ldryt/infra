@@ -4,16 +4,24 @@
   home.file.".pi/agent/skills/task-files/SKILL.md".text = ''
     ---
     name: task-files
-    description: Use before creating scratch files or a checkout, or to save or resume from a note.
+    description: Use before creating scratch files, or when saving or resuming from a task note.
     ---
 
-    ## Scratchpad
+    ## Scratch work
 
-    Scratch work MUST stay in its designated folder. If no folder is supplied, use the private session folder from `pi-task-dir`. Run `pi-task-dir <label>` for a fresh session subfolder.
+    Use the folder printed by `pi-task-dir` by default. If a task folder is
+    supplied, use it instead.
+
+    Scratch work, including temporary scripts and downloads, MUST stay in
+    the task folder.
+
+    When using the default task folder, run `pi-task-dir <label>` to create
+    a fresh subfolder.
 
     ## Notes
 
-    When saving findings or context worth keeping, run `pi-task-dir` without a label. The note MUST be written as `agent-notes.md` directly in the directory it prints.
-    When resuming from a supplied note, read and update it.
+    Task notes MUST be saved as `agent-notes.md` at the root of the task folder.
+
+    Read the supplied note before resuming work.
   '';
 }
