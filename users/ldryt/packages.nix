@@ -6,7 +6,7 @@
     nix-tree
     wl-clipboard
     super-slicer-beta
-    evolution
+    convey
     obsidian
     signal-desktop
     parsec-bin

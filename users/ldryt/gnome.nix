@@ -1,10 +1,14 @@
-{ ... }:
+{ pkgs, ... }:
 {
   home.file.".face".source = ./face.png;
+
+  xdg.configFile."autostart/convey-autostart.desktop".source =
+    "${pkgs.convey}/share/applications/convey-autostart.desktop";
 
   dconf = {
     enable = true;
     settings = {
+      "net/donnybeelo/Convey".run-in-background = true;
       "org/gnome/desktop/peripherals/touchpad" = {
         tap-to-click = true;
         two-finger-scrolling-enabled = true;
@@ -32,13 +36,12 @@
       "org/gnome/shell" = {
         enabled-extensions = [
           "launch-new-instance@gnome-shell-extensions.gcampax.github.com"
-          "thunderbird-tray@domgregori.github.com"
         ];
         favorite-apps = [
           "org.gnome.Nautilus.desktop"
           "com.mitchellh.ghostty.desktop"
           "zen-beta.desktop"
-          "thunderbird.desktop"
+          "net.donnybeelo.Convey.desktop"
           "org.gnome.Calculator.desktop"
           "org.gnome.TextEditor.desktop"
         ];
