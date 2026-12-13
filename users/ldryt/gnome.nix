@@ -68,4 +68,5 @@
       };
     };
   };
+  home.packages = [ pkgs.gnomeExtensions.launch-new-instance ];
 }
