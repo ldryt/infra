@@ -35,18 +35,23 @@ groups:
         expr: increase(node_vmstat_oom_kill{job="nodes"}[15m]) > 0
         annotations:
           summary: 'The kernel on {{ $labels.instance }} recorded {{ printf "%.0f" $value }} OOM kills in the last 15m.'
-      - alert: HostDown
-        expr: up{job="nodes",alert_host_down="true"} == 0
+      - alert: NodeMetricsUnavailable
+        expr: up{job="nodes"} == 0
         for: 10m
         annotations:
           summary: 'Prometheus has been unable to scrape the node exporter on {{ $labels.instance }} for 10m.'
       - alert: ProbeUnreachable
-        expr: (probe_success{job=~"blackbox_.*",job!="blackbox_tcp_fail"} == 0) or (up{job=~"blackbox_.*"} == 0)
+        expr: (probe_success{job=~"blackbox_.*",job!="blackbox_tcp_fail"} == 0) and (up == 1)
         for: 5m
         annotations:
-          summary: 'The probe from the monitoring server to {{ $labels.instance }} has failed for 5m.'
+          summary: 'The {{ $labels.job }} check for {{ $labels.instance }} has returned a failure for 5m.'
+      - alert: ProbeResultMissing
+        expr: up{job=~"blackbox_.*"} unless (probe_success and (up == 1))
+        for: 5m
+        annotations:
+          summary: 'No {{ $labels.job }} result for {{ $labels.instance }} for 5m. Check the Prometheus scrape and Blackbox Exporter.'
       - alert: PortExposed
-        expr: probe_success{job="blackbox_tcp_fail"} == 1
+        expr: (probe_success{job="blackbox_tcp_fail"} == 1) and (up == 1)
         for: 5m
         annotations:
           summary: 'Port {{ $labels.instance }} has accepted connections from the monitoring server for 5m.'
