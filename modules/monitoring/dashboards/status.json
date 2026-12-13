@@ -1,7 +1,6 @@
 {
   "uid": "status",
   "title": "Status",
-  "description": "Availability checks from domus, host health, and service metrics.",
   "schemaVersion": 39,
   "editable": false,
   "refresh": "1m",
@@ -13,266 +12,80 @@
   "panels": [
     {
       "id": 1,
-      "title": "Uptime",
+      "title": "Public services",
       "type": "table",
-      "gridPos": {
-        "x": 0,
-        "y": 0,
-        "w": 24,
-        "h": 12
-      },
-      "description": "Checks from domus. Uptime counts only checks that returned a result; coverage is the share of expected checks with a result.",
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
+      "gridPos": { "x": 0, "y": 0, "w": 24, "h": 12 },
+      "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+      "interval": "1m",
+      "maxDataPoints": 144,
       "targets": [
         {
           "refId": "A",
-          "expr": "(probe_success{job=~\"blackbox_http_ok|blackbox_tcp_connect\"} and (up == 1)) or (up{job=~\"blackbox_http_ok|blackbox_tcp_connect\"} * 0 + 2)",
-          "instant": true,
-          "range": false,
-          "format": "table",
-          "legendFormat": "Status",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          }
+          "expr": "max by (instance) (((probe_success and (up == 1)) or (up * 0 + 2)) and up{job=~\"blackbox_http_ok|blackbox_tcp_connect\",instance!~\"https?://(archiveteam[.]ldryt[.]dev|127[.]0[.]0[.]1)([:/].*)?\"})\n or label_replace(max(((last_over_time(ntppool_score[10m]) >= bool 10) and (time() - last_over_time(ntppool_score_timestamp_seconds[10m]) < 86400)) or (up{job=\"ntppool\"} * 0 + 2)), \"instance\", \"time.ldryt.dev\", \"instance\", \".*\")",
+          "instant": true, "range": false, "format": "table"
         },
         {
           "refId": "B",
-          "expr": "100 * avg_over_time(probe_success{job=~\"blackbox_http_ok|blackbox_tcp_connect\"}[24h])",
-          "instant": true,
-          "range": false,
-          "format": "table",
-          "legendFormat": "24h",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          }
+          "expr": "max by (instance) (min_over_time(probe_success{job=~\"blackbox_http_ok|blackbox_tcp_connect\"}[$__interval]) and up{job=~\"blackbox_http_ok|blackbox_tcp_connect\",instance!~\"https?://(archiveteam[.]ldryt[.]dev|127[.]0[.]0[.]1)([:/].*)?\"} @ end())\n or label_replace(max((((min_over_time(ntppool_score[$__interval]) or last_over_time(ntppool_score[10m])) >= bool 10) and (time() - last_over_time(ntppool_score_timestamp_seconds[10m]) < 86400))), \"instance\", \"time.ldryt.dev\", \"instance\", \".*\")",
+          "instant": false, "range": true, "format": "time_series"
         },
         {
           "refId": "C",
-          "expr": "100 * avg_over_time(probe_success{job=~\"blackbox_http_ok|blackbox_tcp_connect\"}[7d])",
-          "instant": true,
-          "range": false,
-          "format": "table",
-          "legendFormat": "7d",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          }
-        },
-        {
-          "refId": "D",
-          "expr": "100 * avg_over_time(probe_success{job=~\"blackbox_http_ok|blackbox_tcp_connect\"}[30d])",
-          "instant": true,
-          "range": false,
-          "format": "table",
-          "legendFormat": "30d",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          }
-        },
-        {
-          "refId": "E",
-          "expr": "100 * clamp_max((count_over_time(probe_success{job=~\"blackbox_http_ok|blackbox_tcp_connect\"}[30d]) or up{job=~\"blackbox_http_ok|blackbox_tcp_connect\"} * 0) / 43200, 1)",
-          "instant": true,
-          "range": false,
-          "format": "table",
-          "legendFormat": "Coverage",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          }
+          "expr": "100 * (max by (instance) (avg_over_time(probe_success{job=~\"blackbox_http_ok|blackbox_tcp_connect\"}[$__range]) and up{job=~\"blackbox_http_ok|blackbox_tcp_connect\",instance!~\"https?://(archiveteam[.]ldryt[.]dev|127[.]0[.]0[.]1)([:/].*)?\"})\n or label_replace(max(avg_over_time(((last_over_time(ntppool_score[10m]) >= bool 10) and (time() - last_over_time(ntppool_score_timestamp_seconds[10m]) < 86400))[${__range}:1m])), \"instance\", \"time.ldryt.dev\", \"instance\", \".*\"))",
+          "instant": true, "range": false, "format": "table"
         }
       ],
       "transformations": [
-        {
-          "id": "filterFieldsByName",
-          "options": {
-            "include": {
-              "pattern": "/^(instance|Value.*)$/"
-            }
-          }
-        },
-        {
-          "id": "joinByField",
-          "options": {
-            "byField": "instance",
-            "mode": "outerTabular"
-          }
-        },
+        { "id": "timeSeriesTable", "filter": { "id": "byRefId", "options": "B" }, "options": {} },
+        { "id": "filterFieldsByName", "options": { "include": { "pattern": "/^(instance|Value.*|Trend #B)$/" } } },
+        { "id": "joinByField", "options": { "byField": "instance", "mode": "outerTabular" } },
         {
           "id": "organize",
           "options": {
-            "indexByName": {
-              "instance": 0,
-              "Value #A": 1,
-              "Value #B": 2,
-              "Value #C": 3,
-              "Value #D": 4,
-              "Value #E": 5
-            },
-            "renameByName": {
-              "instance": "Check",
-              "Value #A": "Status",
-              "Value #B": "24h uptime",
-              "Value #C": "7d uptime",
-              "Value #D": "30d uptime",
-              "Value #E": "30d coverage"
-            }
+            "indexByName": { "instance": 0, "Value #A": 1, "Trend #B": 2, "Value #C": 3 },
+            "renameByName": { "instance": "Service", "Value #A": "Status", "Trend #B": "History", "Value #C": "Uptime" }
           }
         }
       ],
       "fieldConfig": {
-        "defaults": {
-          "noValue": "—",
-          "custom": { "minWidth": 90 }
-        },
+        "defaults": { "noValue": "—", "custom": { "minWidth": 90 } },
         "overrides": [
           {
-            "matcher": { "id": "byName", "options": "Check" },
+            "matcher": { "id": "byName", "options": "Service" },
             "properties": [
               { "id": "mappings", "value": [
-                { "type": "regex", "options": { "pattern": "^https?://([^/]+).*$", "result": { "text": "$1" } } }
+                { "type": "regex", "options": { "pattern": "^https?://([^/]+)(/[^/]+(?=/))?.*$", "result": { "text": "$1$2" } } }
               ] }
             ]
           },
           {
-            "matcher": {
-              "id": "byName",
-              "options": "Status"
-            },
+            "matcher": { "id": "byName", "options": "Status" },
             "properties": [
-              {
-                "id": "mappings",
-                "value": [
-                  {
-                    "type": "value",
-                    "options": {
-                      "0": {
-                        "text": "Down",
-                        "color": "red"
-                      },
-                      "1": {
-                        "text": "Up",
-                        "color": "green"
-                      },
-                      "2": {
-                        "text": "Unknown",
-                        "color": "gray"
-                      }
-                    }
-                  }
-                ]
-              },
-              {
-                "id": "custom.cellOptions",
-                "value": {
-                  "type": "color-background"
-                }
-              }
+              { "id": "mappings", "value": [
+                { "type": "value", "options": {
+                  "0": { "text": "Down", "color": "red" },
+                  "1": { "text": "Up", "color": "green" },
+                  "2": { "text": "Unknown", "color": "gray" }
+                } }
+              ] },
+              { "id": "custom.cellOptions", "value": { "type": "color-text" } }
             ]
           },
           {
-            "matcher": {
-              "id": "byRegexp",
-              "options": "/(uptime|coverage)$/"
-            },
+            "matcher": { "id": "byName", "options": "History" },
             "properties": [
-              {
-                "id": "unit",
-                "value": "percent"
-              },
-              {
-                "id": "decimals",
-                "value": 2
-              }
+              { "id": "color", "value": { "mode": "thresholds" } },
+              { "id": "thresholds", "value": { "mode": "absolute", "steps": [{ "color": "red", "value": null }, { "color": "green", "value": 1 }] } },
+              { "id": "custom.cellOptions", "value": { "type": "sparkline", "hideValue": true, "lineInterpolation": "stepAfter", "gradientMode": "scheme" } }
             ]
-          }
-        ]
-      },
-      "options": {
-        "showHeader": true,
-        "sortBy": [
+          },
           {
-            "displayName": "Check",
-            "desc": false
+            "matcher": { "id": "byName", "options": "Uptime" },
+            "properties": [{ "id": "unit", "value": "percent" }, { "id": "decimals", "value": 1 }]
           }
         ]
-      }
-    },
-    {
-      "id": 2,
-      "title": "Check history",
-      "type": "status-history",
-      "gridPos": {
-        "x": 0,
-        "y": 12,
-        "w": 24,
-        "h": 19
       },
-      "datasource": {
-        "type": "prometheus",
-        "uid": "PBFA97CFB590B2093"
-      },
-      "targets": [
-        {
-          "refId": "A",
-          "expr": "(min_over_time(probe_success{job=~\"blackbox_http_ok|blackbox_tcp_connect\"}[$__interval]) == 0) or ((min_over_time(up{job=~\"blackbox_http_ok|blackbox_tcp_connect\"}[$__interval]) == bool 0) * 2 == 2) or min_over_time(probe_success{job=~\"blackbox_http_ok|blackbox_tcp_connect\"}[$__interval])",
-          "instant": false,
-          "range": true,
-          "format": "time_series",
-          "legendFormat": "{{instance}}",
-          "datasource": {
-            "type": "prometheus",
-            "uid": "PBFA97CFB590B2093"
-          }
-        }
-      ],
-      "transformations": [
-        { "id": "renameByRegex", "options": { "regex": "^https?://([^/]+).*$", "renamePattern": "$1" } }
-      ],
-      "interval": "1m",
-      "maxDataPoints": 144,
-      "fieldConfig": {
-        "defaults": {
-          "mappings": [
-            {
-              "type": "value",
-              "options": {
-                "0": {
-                  "text": "Down",
-                  "color": "red"
-                },
-                "1": {
-                  "text": "Up",
-                  "color": "green"
-                },
-                "2": {
-                  "text": "Unknown",
-                  "color": "gray"
-                }
-              }
-            }
-          ],
-          "color": { "mode": "palette-classic" }
-        },
-        "overrides": []
-      },
-      "options": {
-        "showValue": "never",
-        "rowHeight": 0.8,
-        "colWidth": 0.9,
-        "legend": {
-          "showLegend": false
-        },
-        "tooltip": {
-          "mode": "single"
-        }
-      }
+      "options": { "showHeader": true, "sortBy": [{ "displayName": "Service", "desc": false }] }
     },
     {
       "id": 20,
@@ -282,7 +95,7 @@
       "panels": [],
       "gridPos": {
         "x": 0,
-        "y": 31,
+        "y": 12,
         "w": 24,
         "h": 1
       }
@@ -297,7 +110,7 @@
       },
       "gridPos": {
         "x": 0,
-        "y": 32,
+        "y": 13,
         "w": 24,
         "h": 5
       },
@@ -470,14 +283,14 @@
       "title": "NTP",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 37, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 18, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 78,
           "title": "Clock sync",
           "type": "stat",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 38, "w": 5, "h": 8 },
+          "gridPos": { "x": 0, "y": 19, "w": 5, "h": 8 },
           "targets": [
             { "refId": "A", "expr": "(chrony_tracking_stratum{job=\"chrony\"} > bool 0) * (chrony_tracking_stratum{job=\"chrony\"} < bool 16)", "instant": true, "range": false }
           ],
@@ -496,7 +309,7 @@
           "title": "Clock offset",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 5, "y": 38, "w": 9, "h": 8 },
+          "gridPos": { "x": 5, "y": 19, "w": 9, "h": 8 },
           "targets": [
             { "refId": "A", "expr": "chrony_tracking_rms_offset_seconds{job=\"chrony\"}", "legendFormat": "Offset", "range": true, "instant": false }
           ],
@@ -506,10 +319,9 @@
         {
           "id": 7,
           "title": "Pool score",
-          "description": "The NTP Pool scores up to 20. A score below 10 for 30 minutes triggers an alert.",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 14, "y": 38, "w": 10, "h": 8 },
+          "gridPos": { "x": 14, "y": 19, "w": 10, "h": 8 },
           "targets": [
             {
               "refId": "A",
@@ -546,10 +358,9 @@
         {
           "id": 5,
           "title": "NTP requests",
-          "description": "Average rate over the selected time range.",
           "type": "stat",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 46, "w": 12, "h": 8 },
+          "gridPos": { "x": 0, "y": 27, "w": 12, "h": 8 },
           "targets": [
             { "refId": "A", "expr": "rate(chrony_serverstats_ntp_packets_received_total{job=\"chrony\"}[$__rate_interval])", "range": true, "instant": false, "interval": "1m" }
           ],
@@ -564,10 +375,9 @@
         {
           "id": 15,
           "title": "Pool DNS share by region",
-          "description": "Share of NTP Pool DNS answers that include domus, not a count of clients.",
           "type": "table",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 12, "y": 46, "w": 12, "h": 8 },
+          "gridPos": { "x": 12, "y": 27, "w": 12, "h": 8 },
           "targets": [
             {
               "refId": "A",
@@ -605,15 +415,14 @@
       "title": "Snowflake",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 38, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 19, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 63,
           "title": "Connections in the last hour",
-          "description": "Timeouts can happen on the client side, too.",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 39, "w": 12, "h": 7 },
+          "gridPos": { "x": 0, "y": 20, "w": 8, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "sum(increase(tor_snowflake_proxy_connections_total{job=\"snowflake\"}[1h]))", "legendFormat": "Successful", "range": true, "instant": false },
             { "refId": "B", "expr": "sum(increase(tor_snowflake_proxy_connection_timeouts_total{job=\"snowflake\"}[1h]))", "legendFormat": "Timed out", "range": true, "instant": false }
@@ -622,17 +431,30 @@
           "options": { "tooltip": { "mode": "multi" } }
         },
         {
+          "id": 87,
+          "title": "Transferred",
+          "type": "stat",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 18, "y": 20, "w": 6, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "1000 * sum(increase(tor_snowflake_proxy_traffic_inbound_bytes_total{job=\"snowflake\"}[$__range]))", "legendFormat": "To clients", "instant": true, "range": false },
+            { "refId": "B", "expr": "1000 * sum(increase(tor_snowflake_proxy_traffic_outbound_bytes_total{job=\"snowflake\"}[$__range]))", "legendFormat": "From clients", "instant": true, "range": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "decbytes" }, "overrides": [] },
+          "options": { "colorMode": "none", "graphMode": "none" }
+        },
+        {
           "id": 72,
-          "title": "Traffic relayed",
-          "description": "Rolling three-hour totals. Snowflake reports traffic once an hour.",
+          "title": "Bandwidth (3h avg)",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 12, "y": 39, "w": 12, "h": 7 },
+          "gridPos": { "x": 8, "y": 20, "w": 10, "h": 7 },
+          "interval": "1h",
           "targets": [
-            { "refId": "A", "expr": "1000 * increase(tor_snowflake_proxy_traffic_inbound_bytes_total{job=\"snowflake\"}[3h])", "legendFormat": "To clients", "range": true, "instant": false },
-            { "refId": "B", "expr": "1000 * increase(tor_snowflake_proxy_traffic_outbound_bytes_total{job=\"snowflake\"}[3h])", "legendFormat": "From clients", "range": true, "instant": false }
+            { "refId": "A", "expr": "8000 * sum(rate(tor_snowflake_proxy_traffic_inbound_bytes_total{job=\"snowflake\"}[3h]))", "legendFormat": "To clients", "range": true, "instant": false },
+            { "refId": "B", "expr": "8000 * sum(rate(tor_snowflake_proxy_traffic_outbound_bytes_total{job=\"snowflake\"}[3h]))", "legendFormat": "From clients", "range": true, "instant": false }
           ],
-          "fieldConfig": { "defaults": { "unit": "decbytes", "min": 0, "custom": { "showPoints": "never" } }, "overrides": [] },
+          "fieldConfig": { "defaults": { "unit": "bps", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] },
           "options": { "tooltip": { "mode": "multi" } }
         }
       ]
@@ -642,15 +464,14 @@
       "title": "Mail",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 39, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 20, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 49,
           "title": "Postfix queues",
-          "description": "Deferred messages are waiting for another delivery attempt.",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 40, "w": 24, "h": 7 },
+          "gridPos": { "x": 0, "y": 21, "w": 24, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "postfix_showq_queue_depth{job=\"postfix\",queue=\"active\"}", "legendFormat": "Active", "range": true, "instant": false },
             { "refId": "B", "expr": "postfix_showq_queue_depth{job=\"postfix\",queue=\"deferred\"}", "legendFormat": "Deferred", "range": true, "instant": false }
@@ -665,14 +486,14 @@
       "title": "Syncthing relay",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 40, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 21, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 11,
           "title": "Active sessions",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 41, "w": 12, "h": 7 },
+          "gridPos": { "x": 0, "y": 22, "w": 8, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "strelay_active_sessions{job=\"strelay\"}", "legendFormat": "Sessions", "range": true, "instant": false }
           ],
@@ -680,11 +501,23 @@
           "options": { "legend": { "showLegend": false } }
         },
         {
+          "id": 88,
+          "title": "Transferred",
+          "type": "stat",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 18, "y": 22, "w": 6, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "sum(increase(strelay_bytes_proxied_total{job=\"strelay\"}[$__range]))", "instant": true, "range": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "decbytes" }, "overrides": [] },
+          "options": { "colorMode": "none", "graphMode": "none", "textMode": "value" }
+        },
+        {
           "id": 12,
-          "title": "Relay traffic",
+          "title": "Bandwidth",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 12, "y": 41, "w": 12, "h": 7 },
+          "gridPos": { "x": 8, "y": 22, "w": 10, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "8 * rate(strelay_bytes_proxied_total{job=\"strelay\"}[5m]) and (up == 1)", "legendFormat": "Traffic", "range": true, "instant": false }
           ],
@@ -698,15 +531,14 @@
       "title": "Fail2ban",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 41, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 22, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 61,
           "title": "New bans (24h)",
-          "description": "Ban events over the previous 24 hours, not the number of IPs currently banned.",
           "type": "stat",
           "datasource": { "type": "loki", "uid": "P8E80F9AEF21F6940" },
-          "gridPos": { "x": 0, "y": 42, "w": 6, "h": 8 },
+          "gridPos": { "x": 0, "y": 23, "w": 6, "h": 8 },
           "targets": [
             { "refId": "A", "expr": "sum(count_over_time({job=\"systemd-journal\",unit=\"fail2ban.service\"} |= \"] Ban \" [24h])) or vector(0)", "queryType": "instant" }
           ],
@@ -716,10 +548,9 @@
         {
           "id": 73,
           "title": "New bans by jail",
-          "description": "Each point counts ban events in the preceding hour.",
           "type": "timeseries",
           "datasource": { "type": "loki", "uid": "P8E80F9AEF21F6940" },
-          "gridPos": { "x": 6, "y": 42, "w": 18, "h": 8 },
+          "gridPos": { "x": 6, "y": 23, "w": 18, "h": 8 },
           "interval": "5m",
           "targets": [
             { "refId": "A", "expr": "sum by (jail) (count_over_time({job=\"systemd-journal\",unit=\"fail2ban.service\"} |= \"] Ban \" | regexp `\\[(?P<jail>[[:alnum:]_.-]+)\\]:? Ban ` | jail != \"\" [1h]))", "legendFormat": "{{jail}}", "queryType": "range" }
@@ -734,14 +565,14 @@
       "title": "Syncthing",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 42, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 23, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 51,
           "title": "Folders with errors",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 43, "w": 12, "h": 7 },
+          "gridPos": { "x": 0, "y": 24, "w": 12, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "sum(syncthing_model_folder_state{job=\"syncthing\"} == bool 8)", "legendFormat": "Folders", "range": true, "instant": false }
           ],
@@ -749,11 +580,36 @@
           "options": { "legend": { "showLegend": false } }
         },
         {
+          "id": 89,
+          "title": "Bandwidth",
+          "type": "timeseries",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 0, "y": 31, "w": 16, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "8 * sum(rate(syncthing_protocol_recv_bytes_total{job=\"syncthing\"}[5m]))", "legendFormat": "Received", "range": true, "instant": false },
+            { "refId": "B", "expr": "8 * sum(rate(syncthing_protocol_sent_bytes_total{job=\"syncthing\"}[5m]))", "legendFormat": "Sent", "range": true, "instant": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "bps", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] }
+        },
+        {
+          "id": 90,
+          "title": "Transferred",
+          "type": "stat",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 16, "y": 31, "w": 8, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "sum(increase(syncthing_protocol_recv_bytes_total{job=\"syncthing\"}[$__range]))", "legendFormat": "Received", "instant": true, "range": false },
+            { "refId": "B", "expr": "sum(increase(syncthing_protocol_sent_bytes_total{job=\"syncthing\"}[$__range]))", "legendFormat": "Sent", "instant": true, "range": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "decbytes" }, "overrides": [] },
+          "options": { "colorMode": "none", "graphMode": "none" }
+        },
+        {
           "id": 52,
           "title": "Files to receive",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 12, "y": 43, "w": 12, "h": 7 },
+          "gridPos": { "x": 12, "y": 24, "w": 12, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "sum(syncthing_model_folder_summary{job=\"syncthing\",scope=\"need\",type=\"files\"})", "legendFormat": "Files", "range": true, "instant": false }
           ],
@@ -767,14 +623,14 @@
       "title": "RIPE Atlas",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 43, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 24, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 64,
           "title": "Probe connection",
           "type": "state-timeline",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 44, "w": 14, "h": 4 },
+          "gridPos": { "x": 0, "y": 25, "w": 14, "h": 4 },
           "targets": [
             { "refId": "A", "expr": "ripe_atlas_status{job=\"ripe-atlas\"} and (up == 1)", "legendFormat": "Probe", "range": true, "instant": false, "interval": "5m" }
           ],
@@ -802,7 +658,7 @@
           "title": "Time in state",
           "type": "stat",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 14, "y": 44, "w": 5, "h": 4 },
+          "gridPos": { "x": 14, "y": 25, "w": 5, "h": 4 },
           "targets": [
             { "refId": "A", "expr": "clamp_min(time() - (ripe_atlas_status_since_seconds{job=\"ripe-atlas\"} > 0), 0) and (up == 1)", "instant": true, "range": false }
           ],
@@ -812,10 +668,9 @@
         {
           "id": 71,
           "title": "Total uptime",
-          "description": "Time connected since this probe first joined RIPE Atlas.",
           "type": "stat",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 19, "y": 44, "w": 5, "h": 4 },
+          "gridPos": { "x": 19, "y": 25, "w": 5, "h": 4 },
           "targets": [
             { "refId": "A", "expr": "ripe_atlas_total_uptime_seconds{job=\"ripe-atlas\"} and (up == 1)", "instant": true, "range": false }
           ],
@@ -829,19 +684,32 @@
       "title": "qBittorrent",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 44, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 25, "w": 24, "h": 1 },
       "panels": [
         {
+          "id": 91,
+          "title": "Transferred",
+          "type": "stat",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 16, "y": 26, "w": 8, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "increase(qbittorrent_download_bytes_total{job=\"qbittorrent\"}[$__range])", "legendFormat": "Download", "instant": true, "range": false },
+            { "refId": "B", "expr": "increase(qbittorrent_upload_bytes_total{job=\"qbittorrent\"}[$__range])", "legendFormat": "Upload", "instant": true, "range": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "decbytes" }, "overrides": [] },
+          "options": { "colorMode": "none", "graphMode": "none" }
+        },
+        {
           "id": 43,
-          "title": "Transfer speeds",
+          "title": "Bandwidth",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 45, "w": 24, "h": 7 },
+          "gridPos": { "x": 0, "y": 26, "w": 16, "h": 7 },
           "targets": [
-            { "refId": "A", "expr": "qbittorrent_download_bytes_per_second{job=\"qbittorrent\"}", "legendFormat": "Download", "range": true, "instant": false },
-            { "refId": "B", "expr": "qbittorrent_upload_bytes_per_second{job=\"qbittorrent\"}", "legendFormat": "Upload", "range": true, "instant": false }
+            { "refId": "A", "expr": "8 * qbittorrent_download_bytes_per_second{job=\"qbittorrent\"}", "legendFormat": "Download", "range": true, "instant": false },
+            { "refId": "B", "expr": "8 * qbittorrent_upload_bytes_per_second{job=\"qbittorrent\"}", "legendFormat": "Upload", "range": true, "instant": false }
           ],
-          "fieldConfig": { "defaults": { "unit": "Bps", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] },
+          "fieldConfig": { "defaults": { "unit": "bps", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] },
           "options": { "tooltip": { "mode": "multi" } }
         }
       ]
@@ -851,14 +719,14 @@
       "title": "Sonarr",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 45, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 26, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 45,
           "title": "Download queue",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 46, "w": 24, "h": 7 },
+          "gridPos": { "x": 0, "y": 27, "w": 24, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "sum(sonarr_queue_total{job=\"sonarr\"}) or 0 * count(sonarr_system_status{job=\"sonarr\"} == 1)", "legendFormat": "Items", "range": true, "instant": false }
           ],
@@ -872,14 +740,14 @@
       "title": "Radarr",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 46, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 27, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 68,
           "title": "Download queue",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 47, "w": 24, "h": 7 },
+          "gridPos": { "x": 0, "y": 28, "w": 24, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "sum(radarr_queue_total{job=\"radarr\"}) or 0 * count(radarr_system_status{job=\"radarr\"} == 1)", "legendFormat": "Items", "range": true, "instant": false }
           ],
@@ -893,14 +761,14 @@
       "title": "Prowlarr",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 47, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 28, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 46,
           "title": "Unavailable indexers",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 48, "w": 24, "h": 7 },
+          "gridPos": { "x": 0, "y": 29, "w": 24, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "sum(max by (instance, indexer) (prowlarr_indexer_unavailable{job=\"prowlarr\"})) or 0 * count(prowlarr_system_status{job=\"prowlarr\"} == 1)", "legendFormat": "Indexers", "range": true, "instant": false }
           ],
@@ -914,28 +782,117 @@
       "title": "ArchiveTeam",
       "type": "row",
       "collapsed": true,
-      "gridPos": { "x": 0, "y": 48, "w": 24, "h": 1 },
+      "gridPos": { "x": 0, "y": 29, "w": 24, "h": 1 },
       "panels": [
         {
           "id": 80,
           "title": "Disk used",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 0, "y": 49, "w": 12, "h": 7 },
+          "gridPos": { "x": 0, "y": 30, "w": 8, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "node_filesystem_size_bytes{job=\"nodes\",mountpoint=\"/mnt/archiveteam\"} - node_filesystem_free_bytes{job=\"nodes\",mountpoint=\"/mnt/archiveteam\"}", "legendFormat": "{{instance}}", "range": true, "instant": false }
           ],
           "fieldConfig": { "defaults": { "unit": "bytes", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] }
         },
         {
+          "id": 92,
+          "title": "Transferred",
+          "type": "stat",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 18, "y": 30, "w": 6, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "sum by (direction) (increase(archiveteam_network_bytes_total{job=\"nodes\"}[$__range]))", "legendFormat": "{{direction}}", "instant": true, "range": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "decbytes" }, "overrides": [] },
+          "options": { "colorMode": "none", "graphMode": "none" }
+        },
+        {
           "id": 81,
-          "title": "Warrior bandwidth",
+          "title": "Bandwidth",
           "type": "timeseries",
           "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
-          "gridPos": { "x": 12, "y": 49, "w": 12, "h": 7 },
+          "gridPos": { "x": 8, "y": 30, "w": 10, "h": 7 },
           "targets": [
             { "refId": "A", "expr": "8 * rate(archiveteam_network_bytes_total{job=\"nodes\"}[5m])", "legendFormat": "{{instance}} {{direction}}", "range": true, "instant": false }
           ],
+          "fieldConfig": { "defaults": { "unit": "bps", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] }
+        }
+      ]
+    },
+    {
+      "id": 82,
+      "title": "Mirrors",
+      "type": "row",
+      "collapsed": true,
+      "gridPos": { "x": 0, "y": 30, "w": 24, "h": 1 },
+      "panels": [
+        {
+          "id": 83,
+          "title": "Disk used",
+          "type": "timeseries",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 0, "y": 31, "w": 8, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "node_filesystem_size_bytes{job=\"nodes\",mountpoint=\"/srv/mirrors\"} - node_filesystem_free_bytes{job=\"nodes\",mountpoint=\"/srv/mirrors\"}", "legendFormat": "{{instance}}", "range": true, "instant": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "bytes", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] }
+        },
+        {
+          "id": 93,
+          "title": "Bandwidth served",
+          "type": "timeseries",
+          "datasource": { "type": "loki", "uid": "P8E80F9AEF21F6940" },
+          "gridPos": { "x": 8, "y": 31, "w": 10, "h": 7 },
+          "interval": "5m",
+          "targets": [
+            { "refId": "A", "expr": "8 * sum(rate({job=\"systemd-journal\",unit=\"nginx.service\"} |= \"mirror_bytes\" | json identifier=\"SYSLOG_IDENTIFIER\", bytes=\"MESSAGE\" | identifier=\"mirror_bytes\" | unwrap bytes | __error__=\"\" [$__interval]))", "legendFormat": "Served", "queryType": "range" }
+          ],
+          "fieldConfig": { "defaults": { "unit": "bps", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] }
+        },
+        {
+          "id": 94,
+          "title": "Transferred",
+          "type": "stat",
+          "datasource": { "type": "loki", "uid": "P8E80F9AEF21F6940" },
+          "gridPos": { "x": 18, "y": 31, "w": 6, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "sum(sum_over_time({job=\"systemd-journal\",unit=\"nginx.service\"} |= \"mirror_bytes\" | json identifier=\"SYSLOG_IDENTIFIER\", bytes=\"MESSAGE\" | identifier=\"mirror_bytes\" | unwrap bytes | __error__=\"\" [$__range]))", "queryType": "instant" }
+          ],
+          "fieldConfig": { "defaults": { "unit": "decbytes" }, "overrides": [] },
+          "options": { "colorMode": "none", "graphMode": "none", "textMode": "value" }
+        }
+      ]
+    },
+    {
+      "id": 85,
+      "title": "Tor bridge",
+      "type": "row",
+      "collapsed": true,
+      "gridPos": { "x": 0, "y": 31, "w": 24, "h": 1 },
+      "panels": [
+        {
+          "id": 95,
+          "title": "Transferred (hourly buckets)",
+          "type": "stat",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 16, "y": 32, "w": 8, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "sum by (direction) (sum_over_time(increase(tor_relay_traffic_bytes_total{job=\"tor-bridge\"}[1h])[${__range}:1h]))", "legendFormat": "{{direction}}", "instant": true, "range": false }
+          ],
+          "fieldConfig": { "defaults": { "unit": "decbytes" }, "overrides": [] },
+          "options": { "colorMode": "none", "graphMode": "none" }
+        },
+        {
+          "id": 86,
+          "title": "Bandwidth (1h avg)",
+          "type": "timeseries",
+          "datasource": { "type": "prometheus", "uid": "PBFA97CFB590B2093" },
+          "gridPos": { "x": 0, "y": 32, "w": 16, "h": 7 },
+          "targets": [
+            { "refId": "A", "expr": "8 * sum by (direction) (rate(tor_relay_traffic_bytes_total{job=\"tor-bridge\"}[1h]))", "legendFormat": "{{direction}}", "range": true, "instant": false }
+          ],
+          "interval": "1h",
           "fieldConfig": { "defaults": { "unit": "bps", "min": 0, "custom": { "fillOpacity": 8, "showPoints": "never" } }, "overrides": [] }
         }
       ]
