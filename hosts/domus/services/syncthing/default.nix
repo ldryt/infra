@@ -4,6 +4,8 @@
   ...
 }:
 {
+  imports = [ ./monitoring.nix ];
+
   sops.secrets."services/syncthing/key".owner = config.services.syncthing.user;
   sops.secrets."services/syncthing/cert".owner = config.services.syncthing.user;
 
@@ -41,7 +43,7 @@
         localAnnounceEnabled = false;
       };
       devices = builtins.removeAttrs (builtins.fromJSON (
-        builtins.readFile ../../../syncthing-devices.json
+        builtins.readFile ../../../../syncthing-devices.json
       )) [ "domus" ];
       folders =
         let
@@ -77,18 +79,6 @@
         );
     };
   };
-
-  services.prometheus.scrapeConfigs = lib.mkIf config.ldryt-infra.monitoring.enable [
-    {
-      job_name = "syncthing";
-      static_configs = [
-        {
-          targets = [ config.services.syncthing.guiAddress ];
-          labels.instance = config.networking.hostName;
-        }
-      ];
-    }
-  ];
 
   users.users.${config.services.syncthing.user}.createHome = lib.mkForce false;
   systemd.services.syncthing = {

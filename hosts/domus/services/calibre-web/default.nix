@@ -5,6 +5,8 @@ let
   libraryDir = "/var/lib/calibre-library";
 in
 {
+  imports = [ ./monitoring.nix ];
+
   ldryt-infra.persist.directories = [
     {
       directory = dataDir;
@@ -75,12 +77,6 @@ in
     RestrictAddressFamilies = [
       "AF_INET"
       "AF_UNIX"
-    ];
-  };
-
-  ldryt-infra.monitoring.blackbox.targets = {
-    http_ok = [
-      "http://${config.ldryt-infra.dns.records.calibre-web}/"
     ];
   };
 

@@ -5,35 +5,35 @@
     ./networking.nix
     ./users.nix
 
-    ./services/archiveteam.nix
+    ./services/archiveteam
     ./services/frontpage.nix
     ./services/shlink.nix
     ./services/umami.nix
-    ./services/owntracks.nix
+    ./services/owntracks
     ./services/coturn.nix
     ./services/authelia
     ./services/mailserver
     ./services/media
-    ./services/immich.nix
+    ./services/immich
     ./services/radicale.nix
-    ./services/calibre-web.nix
-    ./services/wallabag.nix
-    ./services/syncthing.nix
+    ./services/calibre-web
+    ./services/wallabag
+    ./services/syncthing
     ./services/restic-sftp-host.nix
     ./services/harmonia.nix
     ./services/mirrors.nix
-    ./services/tor-bridge.nix
+    ./services/tor-bridge
 
-    ../../modules/monitoring/server.nix
+    ./monitoring.nix
     ../../modules/nginx.nix
     ../../modules/openssh.nix
     ../../modules/nix-settings.nix
     ../../modules/fail2ban.nix
     ../../modules/archiveteam
     ../../modules/syncthing-relay
-    ../../modules/snowflake-proxy.nix
+    ../../modules/snowflake-proxy
     ../../modules/podman.nix
-    ../../modules/ripe-atlas.nix
+    ../../modules/ripe-atlas
     ../../modules/libvirt.nix
     ../../modules/ntp-pool
 
@@ -43,27 +43,6 @@
     ../../modules/rclone.nix
     ../../modules/backups.nix
     ../../modules/dns.nix
-  ];
-
-  services.prometheus.scrapeConfigs = [
-    {
-      job_name = "clank";
-      static_configs = [
-        {
-          targets = [ "192.168.1.3:44191" ];
-          labels = {
-            job = "nodes";
-            instance = "clank";
-            alert_host_down = "true";
-          };
-        }
-      ];
-    }
-  ];
-
-  ldryt-infra.monitoring.blackbox.targets.http_clank_api = [
-    "https://pikvm.ldryt.dev/api/info"
-    "https://ha.ldryt.dev:48448/api/"
   ];
 
   nixpkgs.config.allowUnfree = true;

@@ -9,6 +9,8 @@ let
   archive = "/mnt/photos-2004-2017";
 in
 {
+  imports = [ ./monitoring.nix ];
+
   sops.secrets = {
     "services/immich/oidc/clientSecret".restartUnits = [ "immich-server.service" ];
     "services/immich/mail/clearPassword".restartUnits = [ "immich-server.service" ];
@@ -204,10 +206,5 @@ in
       proxyWebsockets = true;
       extraConfig = "client_max_body_size 0;";
     };
-  };
-
-  ldryt-infra.monitoring.blackbox.targets = {
-    http_ok = [ "https://${config.ldryt-infra.dns.records.immich}/api/server/ping" ];
-    http_protected = [ "https://${config.ldryt-infra.dns.records.immich}/api/auth/status" ];
   };
 }

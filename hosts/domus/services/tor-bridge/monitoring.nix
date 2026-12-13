@@ -1,15 +1,11 @@
+{ obfs4Port }:
 { config, ... }:
 let
-  obfs4Port = 34444;
-  metricsPort = 9035;
+  metricsPort = "127.0.0.1:9035";
 in
 {
-  imports = [ ../../../modules/tor-bridge.nix ];
-
   services.tor.settings = {
-    ORPort = [ 34443 ];
-    ServerTransportListenAddr = "obfs4 0.0.0.0:${toString obfs4Port}";
-    MetricsPort = "127.0.0.1:${toString metricsPort}";
+    MetricsPort = metricsPort;
     MetricsPortPolicy = "accept 127.0.0.1";
   };
 
@@ -18,7 +14,7 @@ in
       job_name = "tor-bridge";
       static_configs = [
         {
-          targets = [ "127.0.0.1:${toString metricsPort}" ];
+          targets = [ metricsPort ];
           labels.instance = config.networking.hostName;
         }
       ];
@@ -34,6 +30,4 @@ in
   ];
 
   ldryt-infra.monitoring.blackbox.targets.tcp_bridge = [ "127.0.0.1:${toString obfs4Port}" ];
-
-  networking.firewall.allowedTCPPorts = [ obfs4Port ];
 }

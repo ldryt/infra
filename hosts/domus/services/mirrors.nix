@@ -1,5 +1,5 @@
 {
-  imports = [ ../../../modules/mirrors.nix ];
+  imports = [ ../../../modules/mirrors ];
 
   fileSystems."/srv/mirrors" = {
     device = "/dev/disk/by-label/mirrors";

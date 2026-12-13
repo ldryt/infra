@@ -15,6 +15,7 @@ in
     # ./paperless.nix
     ./grafana.nix
     ./media.nix
+    ./monitoring.nix
   ];
 
   ldryt-infra.persist.directories = [
@@ -32,15 +33,6 @@ in
         config.services.redis.servers."authelia-${config.services.authelia.instances.main.name}".group;
     }
   ];
-
-  ldryt-infra.monitoring.blackbox.targets = {
-    http_ok = [
-      "https://${config.ldryt-infra.dns.records.authelia}/api/health"
-    ];
-    http_protected = [
-      "https://${config.ldryt-infra.dns.records.authelia}/api/oidc/userinfo"
-    ];
-  };
 
   sops.secrets."services/authelia/users".owner = config.services.authelia.instances.main.user;
   sops.secrets."services/authelia/jwtSecret".owner = config.services.authelia.instances.main.user;

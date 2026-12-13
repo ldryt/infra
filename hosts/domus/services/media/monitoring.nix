@@ -5,9 +5,7 @@ let
   arrApps = builtins.removeAttrs mediaAdminApps [ "qbittorrent" ];
   qbittorrentApi = mediaAdminApps.qbittorrent;
   inherit (config.nixarr) stateDir;
-in
-{
-  config = lib.mkIf monitoring.enable {
+  exporters = lib.mkIf monitoring.enable {
     systemd.services = lib.mapAttrs' (
       name: _:
       lib.nameValuePair "prometheus-exportarr-${name}-exporter" {
@@ -64,4 +62,17 @@ in
       };
     };
   };
+in
+{
+  config = lib.mkMerge [
+    {
+      ldryt-infra.monitoring.blackbox.targets = {
+        http_ok = [ "https://${config.ldryt-infra.dns.records.jellyfin}/health" ];
+        http_protected = lib.mapAttrsToList (
+          name: _: "https://${config.ldryt-infra.dns.records.${name}}/"
+        ) mediaAdminApps;
+      };
+    }
+    exporters
+  ];
 }

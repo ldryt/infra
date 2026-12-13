@@ -7,6 +7,8 @@ let
   mappedNobodyUid = toString (baseUid + nobodyUid);
 in
 {
+  imports = [ ./monitoring.nix ];
+
   ldryt-infra.persist.directories = [
     {
       directory = dataDir;
@@ -71,12 +73,6 @@ in
         client_max_body_size 500M;
       '';
     };
-  };
-
-  ldryt-infra.monitoring.blackbox.targets = {
-    http_ok = [
-      "http://${config.ldryt-infra.dns.records.wallabag}/"
-    ];
   };
 
   sops.secrets."backups/restic/repos/wallabag/password" = { };

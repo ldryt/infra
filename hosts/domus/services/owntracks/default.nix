@@ -10,15 +10,13 @@ let
   mqttProxiedPort = 1884;
 in
 {
+  imports = [ ./monitoring.nix ];
+
   sops.secrets."backups/restic/repos/owntracks/password" = { };
   ldryt-infra.backups.repos.owntracks = {
     passwordFile = config.sops.secrets."backups/restic/repos/owntracks/password".path;
     paths = [ recorderStateDir ];
   };
-
-  ldryt-infra.monitoring.blackbox.targets.http_ok = [
-    "https://${config.ldryt-infra.dns.records.owntracks}/"
-  ];
 
   ldryt-infra.persist.directories = [
     {
@@ -132,8 +130,8 @@ in
             cp "$configJs" "$out/config/config.js"
           '';
 
-      autheliaLocation = ./authelia/nginx-location.conf;
-      autheliaRequest = ./authelia/nginx-authrequest.conf;
+      autheliaLocation = ../authelia/nginx-location.conf;
+      autheliaRequest = ../authelia/nginx-authrequest.conf;
     in
     {
       enableACME = true;
