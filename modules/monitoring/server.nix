@@ -80,9 +80,10 @@ in
               valid_status_codes: [401]
               follow_redirects: false
               fail_if_body_not_matches_regexp: ['UnauthorizedError|^401: Unauthorized']
-          tcp_connect:
+          tcp_connect: &tcp_connect
             prober: tcp
             timeout: 5s
+          tcp_bridge: *tcp_connect
           tcp_fail:
             prober: tcp
             timeout: 5s
