@@ -2,10 +2,6 @@
 {
   programs.nix-ld.enable = true;
   programs.bcc.enable = true;
-  programs.kdeconnect = {
-    enable = true;
-    package = pkgs.gnomeExtensions.gsconnect;
-  };
   security.pam.loginLimits = [
     {
       domain = "@users";
