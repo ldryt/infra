@@ -48,6 +48,18 @@ in
             help = "Total qBittorrent upload rate in bytes per second.";
             valuetype = "gauge";
           }
+          {
+            name = "qbittorrent_download_bytes_total";
+            path = "{.dl_info_data}";
+            help = "Bytes downloaded in the current qBittorrent session.";
+            valuetype = "counter";
+          }
+          {
+            name = "qbittorrent_upload_bytes_total";
+            path = "{.up_info_data}";
+            help = "Bytes uploaded in the current qBittorrent session.";
+            valuetype = "counter";
+          }
         ];
       };
     };
