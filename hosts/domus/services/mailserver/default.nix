@@ -7,7 +7,7 @@
 {
   imports = [
     ./immich.nix
-    # ./paperless.nix
+    ./paperless.nix
     ./grafana.nix
     ./pi.nix
     ./monitoring.nix

@@ -28,6 +28,10 @@
       "pics",
       "domus"
     ],
+    "paperless": [
+      "docs",
+      "domus"
+    ],
     "radicale": [
       "cal",
       "domus"

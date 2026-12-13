@@ -1,33 +1,44 @@
 { config, ... }:
 {
-  services.authelia.instances.main.settings.identity_providers.oidc.clients = [
-    {
-      client_name = "Paperless on ${config.ldryt-infra.dns.records.immich}";
-      client_id = "M_3u3h400bGpZITw.v4uzY3AcauXnQ2oN-QOBArXDVnN8H6CCk~kF5umSLIlRkG5oV5Nxemv";
-      client_secret = "$pbkdf2-sha512$310000$xCOoEJ0nghjn3OJHEO5I6Q$9uSJ1oypI6pdTe2VAryBtHYKAzS3nW69S1sH1..p.U4grYNEoAizZc6qLYEw2AnoDuk6wTyIzENcQpIuBGa4Bw";
-      public = false;
-      consent_mode = "pre-configured";
-      pre_configured_consent_duration = "14 days";
-      require_pkce = true;
-      pkce_challenge_method = "S256";
-      redirect_uris = [
-        "https://${config.ldryt-infra.dns.records.paperless}/accounts/oidc/authelia/login/callback/"
+  sops.secrets."services/paperless/oidc/clientSecretDigest" = {
+    owner = config.services.authelia.instances.main.user;
+    restartUnits = [ "authelia-main.service" ];
+  };
+
+  services.authelia.instances.main.settings.identity_providers.oidc = {
+    authorization_policies.paperless = {
+      default_policy = "deny";
+      rules = [
+        {
+          subject = [ "group:admin" ];
+          policy = "two_factor";
+        }
+        {
+          subject = [ "group:paperless" ];
+          policy = "one_factor";
+        }
       ];
-      scopes = [
-        "openid"
-        "profile"
-        "email"
-        "groups"
-      ];
-      response_types = [
-        "code"
-      ];
-      grant_types = [
-        "authorization_code"
-      ];
-      access_token_signed_response_alg = "none";
-      userinfo_signed_response_alg = "none";
-      token_endpoint_auth_method = "client_secret_basic";
-    }
-  ];
+    };
+    clients = [
+      {
+        client_name = "Paperless on ${config.ldryt-infra.dns.records.paperless}";
+        client_id = "Q5xpG-jGy_7PRvarnUef.VhlG7g0KI2R8Qdo6Pc2.wj.OQZAUzhkzrzsZjdUdOoS4F9SU7t9";
+        client_secret = ''{{ secret "${
+          config.sops.secrets."services/paperless/oidc/clientSecretDigest".path
+        }" }}'';
+        authorization_policy = "paperless";
+        require_pkce = true;
+        pkce_challenge_method = "S256";
+        redirect_uris = [
+          "https://${config.ldryt-infra.dns.records.paperless}/accounts/oidc/authelia/login/callback/"
+        ];
+        scopes = [
+          "openid"
+          "profile"
+          "email"
+          "groups"
+        ];
+      }
+    ];
+  };
 }

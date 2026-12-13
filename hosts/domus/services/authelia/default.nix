@@ -12,7 +12,7 @@ in
 {
   imports = [
     ./immich.nix
-    # ./paperless.nix
+    ./paperless.nix
     ./grafana.nix
     ./media.nix
     ./monitoring.nix

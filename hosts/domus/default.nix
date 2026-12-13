@@ -15,6 +15,7 @@
     ./services/mailserver
     ./services/media
     ./services/immich
+    ./services/paperless
     ./services/radicale.nix
     ./services/calibre-web
     ./services/wallabag
