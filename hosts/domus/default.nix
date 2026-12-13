@@ -3,6 +3,7 @@
   imports = [
     ./hardware
     ./networking.nix
+    ./postgresql.nix
     ./users.nix
 
     ./services/archiveteam

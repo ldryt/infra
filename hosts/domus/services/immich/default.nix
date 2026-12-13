@@ -37,16 +37,6 @@ in
 
   ldryt-infra.persist.directories = [
     {
-      directory = config.services.postgresql.dataDir;
-      user = "postgres";
-      group = "postgres";
-    }
-    {
-      directory = config.services.postgresqlBackup.location;
-      user = "postgres";
-      group = "postgres";
-    }
-    {
       directory = "/var/lib/immich";
       user = cfg.user;
       group = cfg.group;
@@ -77,15 +67,7 @@ in
     archive
   ];
 
-  systemd.services."restic-backups-immich@onedrive".unitConfig.RequiresMountsFor = [
-    cfg.mediaLocation
-  ];
-
-  services.postgresql.package = pkgs.postgresql_18;
-  services.postgresqlBackup = {
-    enable = true;
-    databases = [ "immich" ];
-  };
+  services.postgresqlBackup.databases = [ "immich" ];
 
   users.users.immich = {
     home = cfg.machine-learning.environment.MACHINE_LEARNING_CACHE_FOLDER;
