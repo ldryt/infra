@@ -2,14 +2,22 @@
   home.file.".pi/agent/skills/nix-tools/SKILL.md".text = ''
     ---
     name: nix-tools
-    description: Use when a command is missing or a task needs the project's dev shell.
+    description: Use when a tool is missing or a command needs a project environment.
     ---
 
-    Installed tools MAY be used directly. Only trusted tools and Nix inputs are allowed.
+    ## Project environment
 
-    Commands that need the project environment MUST run in its dev shell or equivalent. For Nix, use `nix develop -c <command>`, or `nix develop .#<shell> -c <command>` for a named shell.
+    Commands that need a project environment MUST run in its dev shell or an
+    equivalent environment.
 
-    Use `nix shell <installable>...` to put packages on `PATH`. Add `-c <command> [args]` to run a command in that environment.
-    Use `nix run <installable> -- [args]` to run a package or app without opening a shell.
+    - Default shell: `nix develop -c <command> [args]`
+    - Named shell: `nix develop .#<shell> -c <command> [args]`
+
+    ## Standalone tools
+
+    Use installed tools directly when no project environment is needed.
+
+    - If a tool is missing, use `nix shell <installable>... -c <command> [args]`.
+    - To run a packaged app once, use `nix run <installable> -- [args]`.
   '';
 }
