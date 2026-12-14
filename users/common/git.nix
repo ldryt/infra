@@ -41,6 +41,14 @@
       {
         contents = {
           gpg.format = "ssh";
+          user.signingKey = "~/.ssh/ldryt@gitlab__sign.pem";
+          commit.gpgSign = true;
+        };
+        condition = "hasconfig:remote.*.url:git@gitlab.com:**/**";
+      }
+      {
+        contents = {
+          gpg.format = "ssh";
           user = {
             email = "lucas.ladreyt@epita.fr";
             signingKey = "~/.ssh/lucas.ladreyt@epita__sign.pem";
