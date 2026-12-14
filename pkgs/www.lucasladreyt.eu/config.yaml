@@ -5,6 +5,7 @@ theme: PaperMod
 enableRobotsTXT: true
 params:
   description: "Computer Science Student at EPITA | Systems, Cloud & Infrastructure"
+  hideFooter: true
   assets:
     favicon: /favicon-32x32.png
   schema:
@@ -20,13 +21,6 @@ params:
     title: Lucas Ladreyt
     subtitle: Computer Science student at EPITA
     imageUrl: /images/avatar.webp
-    buttons:
-      - name: Website
-        url: https://ldryt.dev
-      - name: GitHub
-        url: https://github.com/ldryt
-      - name: LinkedIn
-        url: https://www.linkedin.com/in/lucas-ladreyt
   socialIcons:
     - name: github
       url: https://github.com/ldryt
@@ -34,4 +28,10 @@ params:
       url: https://www.linkedin.com/in/lucas-ladreyt
     - name: email
       url: mailto:ldryt@posteo.com
+    - name: pgpkey
+      title: PGP Key
+      url: https://github.com/ldryt.gpg
+    - name: infra-status
+      title: Infra status
+      url: https://status.ldryt.dev
 
