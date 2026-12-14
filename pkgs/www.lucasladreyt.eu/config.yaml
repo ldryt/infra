@@ -3,6 +3,8 @@ locale: en-US
 title: Lucas Ladreyt
 theme: PaperMod
 enableRobotsTXT: true
+outputs:
+  home: [HTML]
 params:
   description: "Computer Science Student at EPITA | Systems, Cloud & Infrastructure"
   hideFooter: true
