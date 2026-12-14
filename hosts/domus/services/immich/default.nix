@@ -62,10 +62,20 @@ in
     backupPrepareCommand = "${pkgs.systemd}/bin/systemctl start postgresqlBackup-immich.service";
   };
 
-  systemd.services.immich-server.unitConfig.RequiresMountsFor = [
-    cfg.mediaLocation
-    archive
-  ];
+  systemd.services.immich-server = {
+    wantedBy = [
+      "mnt-immich.mount"
+      "mnt-photos\\x2d2004\\x2d2017.mount"
+    ];
+    bindsTo = [
+      "mnt-immich.mount"
+      "mnt-photos\\x2d2004\\x2d2017.mount"
+    ];
+    unitConfig.RequiresMountsFor = [
+      cfg.mediaLocation
+      archive
+    ];
+  };
 
   services.postgresqlBackup.databases = [ "immich" ];
 

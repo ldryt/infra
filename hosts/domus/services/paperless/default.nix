@@ -54,6 +54,12 @@ in
     ];
   };
 
+  systemd.services.paperless-scheduler = {
+    wantedBy = [ "mnt-paperless.mount" ];
+    bindsTo = [ "mnt-paperless.mount" ];
+  };
+  systemd.services.paperless-task-queue.bindsTo = [ "paperless-scheduler.service" ];
+
   services.paperless = {
     enable = true;
     domain = config.ldryt-infra.dns.records.paperless;

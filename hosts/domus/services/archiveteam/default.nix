@@ -18,6 +18,11 @@ in
     ];
   };
 
+  systemd.services.podman-archiveteam-warrior = {
+    wantedBy = [ "mnt-archiveteam.mount" ];
+    bindsTo = [ "mnt-archiveteam.mount" ];
+  };
+
   virtualisation.oci-containers.containers.archiveteam-warrior.environment = {
     CONCURRENT_ITEMS = "6";
     DOWNLOADER = "ldryt";

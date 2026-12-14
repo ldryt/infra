@@ -101,8 +101,16 @@ in
     "d ${mediaDir} 2775 root media -"
     "d ${torrentDir} 2775 qbittorrent media -"
   ];
-  systemd.services.radarr.unitConfig.RequiresMountsFor = [ mediaDir ];
-  systemd.services.sonarr.unitConfig.RequiresMountsFor = [ mediaDir ];
+  systemd.services.radarr = {
+    wantedBy = [ mediaMount ];
+    bindsTo = [ mediaMount ];
+    unitConfig.RequiresMountsFor = [ mediaDir ];
+  };
+  systemd.services.sonarr = {
+    wantedBy = [ mediaMount ];
+    bindsTo = [ mediaMount ];
+    unitConfig.RequiresMountsFor = [ mediaDir ];
+  };
   systemd.services.qbittorrent = {
     after = [ mediaMount ];
     bindsTo = [ mediaMount ];
@@ -251,6 +259,8 @@ in
   };
 
   systemd.services.jellyfin = {
+    wantedBy = [ mediaMount ];
+    bindsTo = [ mediaMount ];
     unitConfig.RequiresMountsFor = [ mediaDir ];
     serviceConfig.ExecStartPre = [
       (pkgs.writeShellScript "install-jellyfin-sso" ''
