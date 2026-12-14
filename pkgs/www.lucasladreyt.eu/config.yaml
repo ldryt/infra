@@ -8,6 +8,7 @@ outputs:
 params:
   description: "Computer Science Student at EPITA | Systems, Cloud & Infrastructure"
   hideFooter: true
+  disableThemeToggle: true
   assets:
     favicon: /favicon-32x32.png
   schema:
