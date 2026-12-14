@@ -18,7 +18,6 @@
     inherit (osConfig.ldryt-infra.persist) enable;
     hideMounts = true;
     directories = [
-      ".cache"
       ".config"
       ".gnupg"
       ".local/share"
