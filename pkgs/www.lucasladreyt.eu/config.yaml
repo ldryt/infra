@@ -4,19 +4,12 @@ title: Lucas Ladreyt
 theme: PaperMod
 enableRobotsTXT: true
 params:
-  description: Lucas Ladreyt.
-  keywords:
-    - Lucas Ladreyt
-    - Lucas Ladrey
-    - Luca Ladreyt
-    - Luca Ladrey
-    - Lucas Ladre
-    - ldryt
-    - Lucas Ladreyt Paris
-    - Lucas Ladreyt Lyon
-    - Lucas Ladreyt LinkedIn
-    - Lucas Ladreyt picture
-    - Lucas Ladreyt Github
+  description: "Computer Science Student at EPITA | Systems, Cloud & Infrastructure"
+  schema:
+    publisherType: Person
+    sameAs:
+      - https://github.com/ldryt
+      - https://www.linkedin.com/in/lucas-ladreyt
   author: Lucas Ladreyt
   images:
     - /images/me.jpg
