@@ -25,7 +25,15 @@
     '';
   };
 
-  home.packages = [ (pkgs.callPackage ../tools/notify.nix { }) ];
+  home.packages = [ pkgs.neomutt ];
+
+  home.file.".pi/agent/notify.neomuttrc".text = ''
+    set sendmail="${pkgs.msmtp}/bin/msmtp --account=pi"
+    set sendmail_wait=0
+    set from="pi@ldryt.dev"
+    set use_from=yes
+    set copy=no
+  '';
 
   home.file.".pi/agent/skills/notify/SKILL.md".text = ''
     ---
@@ -33,6 +41,23 @@
     description: Use when asked to notify or email the user.
     ---
 
-    Usage: `printf '%s\n' 'Message body' | notify 'Subject'`.
+    ## Send email
+
+    - Use `neomutt` with the Pi config shown below.
+    - The recipient MUST be `ldryt@ldryt.dev`.
+    - The body SHOULD be plain-text reStructuredText.
+    - Attach files only when requested or needed to understand the message.
+
+    ### Message only
+
+    ```sh
+    neomutt -n -F "$HOME/.pi/agent/notify.neomuttrc" -s 'Subject' -- ldryt@ldryt.dev < body.rst
+    ```
+
+    ### With attachments
+
+    ```sh
+    neomutt -n -F "$HOME/.pi/agent/notify.neomuttrc" -s 'Subject' -a /path/to/file1 /path/to/file2 -- ldryt@ldryt.dev < body.rst
+    ```
   '';
 }
