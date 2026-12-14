@@ -56,6 +56,9 @@
   services.dovecot2.settings."service anvil"."unix_listener anvil-connect-limit".group =
     config.mailserver.storage.group;
 
+  systemd.services.rspamd-dmarc-reporter.enable = config.mailserver.dmarcReporting.enable;
+  systemd.timers.rspamd-dmarc-reporter.enable = config.mailserver.dmarcReporting.enable;
+
   mailserver = {
     enable = true;
     stateVersion = 3;
