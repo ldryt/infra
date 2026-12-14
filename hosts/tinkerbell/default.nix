@@ -22,6 +22,8 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  boot.tmp.cleanOnBoot = true;
+
   sops.defaultSopsFile = ./secrets.yaml;
   ldryt-infra.rclone.mounts.scratchpad.umask = "0007";
   sops.age.keyFile = "/nix/persist/sops_age_tinkerbell.key";
