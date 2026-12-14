@@ -5,6 +5,8 @@ theme: PaperMod
 enableRobotsTXT: true
 params:
   description: "Computer Science Student at EPITA | Systems, Cloud & Infrastructure"
+  assets:
+    favicon: /favicon-32x32.png
   schema:
     publisherType: Person
     sameAs:
@@ -12,13 +14,12 @@ params:
       - https://www.linkedin.com/in/lucas-ladreyt
   author: Lucas Ladreyt
   images:
-    - /images/me.jpg
+    - /images/avatar.jpg
   profileMode:
     enabled: true
     title: Lucas Ladreyt
     subtitle: Computer Science student at EPITA
-    imageUrl: /images/me.jpg
-    imageTitle: Lucas Ladreyt's picture
+    imageUrl: /images/avatar.webp
     buttons:
       - name: Website
         url: https://ldryt.dev
