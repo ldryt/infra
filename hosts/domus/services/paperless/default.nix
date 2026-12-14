@@ -74,7 +74,6 @@ in
       PAPERLESS_APPS = "allauth.socialaccount.providers.openid_connect";
       PAPERLESS_SOCIAL_AUTO_SIGNUP = true;
       PAPERLESS_SOCIAL_ACCOUNT_SYNC_GROUPS = true;
-      PAPERLESS_SOCIAL_ACCOUNT_SYNC_STAFF_GROUP = "admin";
 
       PAPERLESS_EMAIL_HOST = config.ldryt-infra.dns.records.mailserver;
       PAPERLESS_EMAIL_PORT = 465;
