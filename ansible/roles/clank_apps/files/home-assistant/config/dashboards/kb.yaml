@@ -8,20 +8,52 @@ views:
       - type: grid
         cards:
           - type: heading
-            heading: Lighting
-            icon: mdi:lightbulb-group
-          - type: tile
-            entity: light.lights_kitchen
-            name: Kitchen
-            features: &brightness
-              - type: light-brightness
+            heading: Floor plan
+            icon: mdi:floor-plan
+          - type: picture-elements
+            image: /local/floorplan/plan.svg?v=2
             grid_options: &full
               columns: full
-          - type: tile
-            entity: light.lights_living_room
-            name: Living room
-            features: *brightness
-            grid_options: *full
+            elements:
+              - type: image
+                entity: light.lights_kitchen
+                image: /local/floorplan/light_kitchen.svg
+                state_filter: &hidden_when_off {'off': opacity(0), unavailable: opacity(0), unknown: opacity(0)}
+                style: {left: 21%, top: 21%, width: 35.85%}
+                tap_action: &toggle
+                  action: toggle
+                hold_action: &details
+                  action: more-info
+              - type: image
+                entity: light.lights_living_room
+                image: /local/floorplan/light_living_room.svg
+                state_filter: *hidden_when_off
+                style: {left: 67.92%, top: 32.08%, width: 58%}
+                tap_action: *toggle
+                hold_action: *details
+              - type: image
+                entity: binary_sensor.kitchen_occupied
+                image: /local/floorplan/motion_kitchen.svg
+                state_filter: *hidden_when_off
+                style: {left: 21%, top: 21%, width: 35.85%, pointer-events: none}
+              - type: image
+                entity: binary_sensor.living_room_occupied
+                image: /local/floorplan/motion_living_room.svg
+                state_filter: *hidden_when_off
+                style: {left: 67.92%, top: 32.08%, width: 58%, pointer-events: none}
+              - type: image
+                entity: binary_sensor.motion_sensor_entrance_occupancy
+                image: /local/floorplan/motion_entrance.svg
+                state_filter: *hidden_when_off
+                style: {left: 21%, top: 67.92%, width: 35.85%, pointer-events: none}
+              - type: image
+                entity: binary_sensor.motion_sensor_bathroom_occupancy
+                image: /local/floorplan/motion_bathroom.svg
+                state_filter: *hidden_when_off
+                style: {left: 79%, top: 79%, width: 35.85%, pointer-events: none}
+          - type: heading
+            heading: Home modes
+            icon: mdi:tune
           - type: tile
             entity: input_boolean.manual_mode
             name: Manual lighting
@@ -32,44 +64,23 @@ views:
             name: Night mode
             icon_tap_action:
               action: toggle
-
-      - type: grid
-        cards:
-          - type: heading
-            heading: Home status
-            icon: mdi:home-outline
-          - type: tile
-            entity: binary_sensor.door_sensor_entrance
-            name: Front door
-          - type: tile
-            entity: binary_sensor.window_sensor_living_room
-            name: Living room window
-          - type: tile
-            entity: binary_sensor.door_sensor_fridge
-            name: Fridge
           - type: tile
             entity: input_boolean.away_mode
             name: Away mode
             icon_tap_action:
               action: more-info
-          - type: tile
-            entity: sensor.air_quality_monitor_living_room_temperature
-            name: Living room temperature
-          - type: tile
-            entity: sensor.air_quality_monitor_living_room_carbon_dioxide
-            name: Living room CO₂
 
-  - title: Rooms
-    path: rooms
-    icon: mdi:floor-plan
-    type: sections
-    max_columns: 2
-    sections:
       - type: grid
         cards:
           - type: heading
             heading: Living room
             icon: mdi:sofa
+          - type: tile
+            entity: light.lights_living_room
+            name: All lights
+            features: &brightness
+              - type: light-brightness
+            grid_options: *full
           - type: tile
             entity: light.light_bulb_living_room_main
             name: Main light
@@ -77,22 +88,35 @@ views:
             entity: light.light_bulb_living_room_secondary
             name: Secondary light
           - type: tile
-            entity: light.air_quality_monitor_living_room_display
-            name: Air monitor display
-          - type: tile
             entity: binary_sensor.living_room_occupied
             name: Occupancy
           - type: tile
-            entity: sensor.air_quality_monitor_living_room_humidity
-            name: Humidity
-          - type: tile
+            entity: binary_sensor.window_sensor_living_room
+            name: Window
+          - type: sensor
+            entity: sensor.air_quality_monitor_living_room_carbon_dioxide
+            name: CO₂
+            graph: line
+            grid_options: &compact
+              columns: 6
+          - type: sensor
             entity: sensor.air_quality_monitor_living_room_pm2_5
             name: PM2.5
-          - type: history-graph
-            title: Air quality
-            hours_to_show: 24
-            entities:
-              - sensor.air_quality_monitor_living_room_carbon_dioxide
+            graph: line
+            grid_options: *compact
+          - type: sensor
+            entity: sensor.air_quality_monitor_living_room_temperature
+            name: Temperature
+            graph: line
+            grid_options: *compact
+          - type: sensor
+            entity: sensor.air_quality_monitor_living_room_humidity
+            name: Humidity
+            graph: line
+            grid_options: *compact
+          - type: tile
+            entity: light.air_quality_monitor_living_room_display
+            name: Air monitor display
             grid_options: *full
 
       - type: grid
@@ -100,6 +124,11 @@ views:
           - type: heading
             heading: Kitchen
             icon: mdi:fridge-outline
+          - type: tile
+            entity: light.lights_kitchen
+            name: All lights
+            features: *brightness
+            grid_options: *full
           - type: tile
             entity: light.light_bulb_kitchen_main
             name: Main light
@@ -109,15 +138,43 @@ views:
           - type: tile
             entity: binary_sensor.kitchen_occupied
             name: Occupancy
+          - type: tile
+            entity: binary_sensor.door_sensor_fridge
+            name: Fridge
+
+      - type: grid
+        cards:
           - type: heading
             heading: Entrance
             icon: mdi:door
           - type: tile
+            entity: binary_sensor.door_sensor_entrance
+            name: Front door
+          - type: tile
+            entity: binary_sensor.motion_sensor_entrance_occupancy
+            name: Motion
+          - type: sensor
             entity: sensor.temperature_sensor_entrance_temperature
             name: Temperature
-          - type: tile
+            graph: line
+            grid_options: *compact
+          - type: sensor
             entity: sensor.temperature_sensor_entrance_humidity
             name: Humidity
+            graph: line
+            grid_options: *compact
+
+      - type: grid
+        cards:
+          - type: heading
+            heading: Bathroom
+            icon: mdi:shower
+          - type: tile
+            entity: binary_sensor.motion_sensor_bathroom_occupancy
+            name: Motion
+          - type: tile
+            entity: sensor.motion_sensor_bathroom_illuminance
+            name: Light level
 
   - title: Energy
     path: energy

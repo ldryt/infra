@@ -17,6 +17,7 @@
     - .config/nginx
     - .local/share/home-assistant
     - .local/share/home-assistant/managed
+    - .local/share/home-assistant/www/floorplan
     - .local/share/home-assistant/blueprints/automation/kb
     - .local/share/matter
     - .local/share/linky
@@ -126,6 +127,7 @@
       - --chmod=D700,F600
       - --exclude=__pycache__/
   loop:
+    - { src: floorplan, dest: www/floorplan }
     - { src: config, dest: managed }
     - { src: blueprints, dest: blueprints/automation/kb }
   notify: Restart apps
