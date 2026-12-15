@@ -1,4 +1,4 @@
-{ config, ... }:
+{ config, pkgs, ... }:
 let
   cfg = config.services.paperless;
 in
@@ -88,7 +88,19 @@ in
     };
   };
 
-  services.gotenberg.port = 3001;
+  services.gotenberg =
+    let
+      # https://github.com/NixOS/nixpkgs/issues/598858
+      conversionPkgs = import (builtins.fetchTarball {
+        url = "https://releases.nixos.org/nixos/26.05/nixos-26.05.15885.d80303f81960/nixexprs.tar.zst";
+        sha256 = "sha256-II7rloIL0khsQcH7Sym6bA0BwzdWmdboUrTLPbq8pxM=";
+      }) { inherit (pkgs.stdenv.hostPlatform) system; };
+    in
+    {
+      port = 3001;
+      package = conversionPkgs.gotenberg;
+      libreoffice.package = conversionPkgs.libreoffice;
+    };
 
   services.nginx.virtualHosts.${cfg.domain}.enableACME = true;
 
