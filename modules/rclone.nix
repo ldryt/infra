@@ -13,6 +13,8 @@ let
       umask ? "0077",
       readOnly ? false,
       mountPoint ? "/mnt/${name}",
+      dirCacheTime ? null,
+      pollInterval ? null,
     }:
     lib.nameValuePair mountPoint {
       device = "${name}:";
@@ -37,6 +39,8 @@ let
         "vfs-cache-min-free-space=20G"
         "vfs-cache-max-age=876000h"
       ]
+      ++ lib.optional (dirCacheTime != null) "dir-cache-time=${dirCacheTime}"
+      ++ lib.optional (pollInterval != null) "poll-interval=${pollInterval}"
       ++ lib.optional readOnly "ro";
     };
 in

@@ -95,6 +95,8 @@ in
     mountPoint = mediaDir;
     group = "media";
     umask = "0002";
+    dirCacheTime = "720h";
+    pollInterval = "0";
   };
 
   systemd.tmpfiles.rules = [
@@ -159,11 +161,17 @@ in
       vpn.enable = true;
       qui.enable = false;
       peerPort = 39656;
-      torrentQueueing.enable = false;
-      extraConfig.Preferences = {
-        "Downloads\\TempPath" = torrentDir;
-        "Downloads\\ScanDirsV2" = "{}";
-        "Downloads\\PreAllocation" = false;
+      torrentQueueing.enable = true;
+      extraConfig = {
+        BitTorrent = {
+          "Session\\MaxActiveUploads" = 2;
+          "Session\\IgnoreSlowTorrentsForQueueing" = false;
+        };
+        Preferences = {
+          "Downloads\\TempPath" = torrentDir;
+          "Downloads\\ScanDirsV2" = "{}";
+          "Downloads\\PreAllocation" = false;
+        };
       };
     };
 
