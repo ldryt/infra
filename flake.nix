@@ -112,6 +112,10 @@
         in
         {
           dropbear-android = pkgs.callPackage ./pkgs/dropbear-android { };
+          python-android = pkgs.callPackage ./pkgs/python-android { };
+          python-android-archive = pkgs.callPackage ./pkgs/python-android/archive.nix {
+            python = self.packages.${system}.python-android;
+          };
           sops-keepass = pkgs.callPackage ./pkgs/keepass-wrappers/sops-keepass.nix { };
           tofu-keepass = pkgs.callPackage ./pkgs/keepass-wrappers/tofu-keepass.nix { };
           ansible-keepass = pkgs.callPackage ./pkgs/keepass-wrappers/ansible-keepass.nix { };
