@@ -16,6 +16,10 @@ in
       lib.types.submodule {
         options = {
           target = lib.mkOption { type = lib.types.str; };
+          labels = lib.mkOption {
+            type = lib.types.attrsOf lib.types.str;
+            default = { };
+          };
           scrapeInterval = lib.mkOption {
             type = lib.types.nullOr lib.types.str;
             default = null;
@@ -33,7 +37,7 @@ in
     ldryt-infra.monitoring.endpoints = lib.mapAttrs (name: probe: {
       port = config.services.prometheus.exporters.json.port;
       metricsPath = "/probe";
-      inherit (probe) scrapeInterval;
+      inherit (probe) scrapeInterval labels;
       params = {
         module = name;
         inherit (probe) target;

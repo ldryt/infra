@@ -100,7 +100,10 @@ in
           static_configs = [
             {
               targets = [ "${monitoring.listenAddress}:${toString endpoint.port}" ];
-              labels.instance = config.networking.hostName;
+              labels = {
+                instance = config.networking.hostName;
+              }
+              // endpoint.labels;
             }
           ];
         }

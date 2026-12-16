@@ -33,6 +33,11 @@ in
             default = { };
             description = "HTTP query parameters to send when scraping this endpoint.";
           };
+          labels = lib.mkOption {
+            type = lib.types.attrsOf lib.types.str;
+            default = { };
+            description = "Additional labels for this endpoint's scrape target.";
+          };
           scrapeInterval = lib.mkOption {
             type = lib.types.nullOr lib.types.str;
             default = null;
