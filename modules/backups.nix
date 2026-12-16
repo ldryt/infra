@@ -122,7 +122,7 @@ in
     ldryt-infra.backups.hosts = {
       domus = {
         url = "restic-backups@domus.ldryt.dev";
-        port = 22;
+        port = 34971;
       };
       onedrive.rcloneRemote = "onedrive";
     };

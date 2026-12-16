@@ -2,7 +2,7 @@ restic_repo: "{{ inventory_hostname }}"
 restic_hosts:
   domus:
     url: restic-backups@domus.ldryt.dev
-    port: 22
+    port: 34971
   onedrive:
     rclone_remote: onedrive
 restic_paths: []
