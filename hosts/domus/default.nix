@@ -101,10 +101,7 @@
 
   programs.ssh.knownHostsFiles = [ ./ssh/known_hosts ];
 
-  services.openssh.ports = [
-    22
-    34971
-  ];
+  services.openssh.ports = [ 34971 ];
 
   time.timeZone = "Europe/Paris";
 
