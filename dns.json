@@ -1,110 +1,57 @@
 {
-  "ldryt.dev": {
-    "ldryt-web": [
-      "www",
-      "domus"
-    ],
-    "authelia": [
-      "auth",
-      "domus"
-    ],
-    "archiveteam": [
-      "archiveteam",
-      "domus"
-    ],
-    "mailserver": [
-      "mx",
-      "domus"
-    ],
-    "mailserver-autoconfig": [
-      "autoconfig",
-      "domus"
-    ],
-    "time": [
-      "time",
-      "domus"
-    ],
-    "immich": [
-      "pics",
-      "domus"
-    ],
-    "paperless": [
-      "docs",
-      "domus"
-    ],
-    "radicale": [
-      "cal",
-      "domus"
-    ],
-    "grafana": [
-      "monitor",
-      "domus"
-    ],
-    "status": [
-      "status",
-      "domus"
-    ],
-    "coturn": [
-      "ice",
-      "domus"
-    ],
-    "umami": [
-      "sweet",
-      "domus"
-    ],
-    "owntracks": [
-      "ot",
-      "domus"
-    ],
-    "calibre-web": [
-      "calibre",
-      "domus"
-    ],
-    "adguardhome": [
-      "dns",
-      "domus"
-    ],
-    "wallabag": [
-      "wallabag",
-      "domus"
-    ],
-    "radarr": [
-      "radarr.watch",
-      "domus"
-    ],
-    "sonarr": [
-      "sonarr.watch",
-      "domus"
-    ],
-    "prowlarr": [
-      "prowlarr.watch",
-      "domus"
-    ],
-    "qbittorrent": [
-      "qbittorrent.watch",
-      "domus"
-    ],
-    "jellyfin": [
-      "watch",
-      "domus"
-    ],
-    "seerr": [
-      "request.watch",
-      "domus"
-    ],
-    "nix-cache": [
-      "nix-cache",
-      "domus"
-    ],
-    "mirrors": [
-      "mirrors",
-      "domus"
-    ]
+  "endpoints": {
+    "web": {
+      "hosts": ["domus"],
+      "ipv6": false
+    },
+    "mail": {
+      "hosts": ["domus"],
+      "ipv6": false
+    },
+    "ntp": {
+      "hosts": ["domus"],
+      "ipv6": false
+    },
+    "turn": {
+      "hosts": ["domus"],
+      "ipv6": false
+    },
+    "domus": {
+      "hosts": ["domus"],
+      "ipv6": false
+    }
   },
-  "lucasladreyt.eu": {
-    "eu-web": [
-      "www",
-      "domus"
-    ]
+  "zones": {
+    "ldryt.dev": {
+      "ldryt-web": {"subname": "www", "endpoint": "web", "aliases": [""]},
+      "authelia": {"subname": "auth", "endpoint": "web"},
+      "archiveteam": {"subname": "archiveteam", "endpoint": "web"},
+      "mailserver": {"subname": "mx", "endpoint": "mail"},
+      "mailserver-autoconfig": {"subname": "autoconfig", "endpoint": "web"},
+      "time": {"subname": "time", "endpoint": "ntp"},
+      "immich": {"subname": "pics", "endpoint": "web"},
+      "paperless": {"subname": "docs", "endpoint": "web"},
+      "radicale": {"subname": "cal", "endpoint": "web"},
+      "grafana": {"subname": "monitor", "endpoint": "web"},
+      "status": {"subname": "status", "endpoint": "web"},
+      "coturn": {"subname": "ice", "endpoint": "turn"},
+      "umami": {"subname": "sweet", "endpoint": "web"},
+      "owntracks": {"subname": "ot", "endpoint": "web"},
+      "calibre-web": {"subname": "calibre", "endpoint": "web"},
+      "adguardhome": {"subname": "dns", "endpoint": "web"},
+      "wallabag": {"subname": "wallabag", "endpoint": "web"},
+      "radarr": {"subname": "radarr.watch", "endpoint": "web"},
+      "sonarr": {"subname": "sonarr.watch", "endpoint": "web"},
+      "prowlarr": {"subname": "prowlarr.watch", "endpoint": "web"},
+      "qbittorrent": {"subname": "qbittorrent.watch", "endpoint": "web"},
+      "jellyfin": {"subname": "watch", "endpoint": "web"},
+      "seerr": {"subname": "request.watch", "endpoint": "web"},
+      "nix-cache": {"subname": "nix-cache", "endpoint": "web"},
+      "mirrors": {"subname": "mirrors", "endpoint": "web"},
+      "domus": {"subname": "domus", "endpoint": "domus"}
+    },
+    "lucasladreyt.eu": {
+      "eu-web": {"subname": "www", "endpoint": "web", "aliases": [""]}
+    }
   }
 }

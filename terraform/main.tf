@@ -36,26 +36,27 @@ terraform {
 
 locals {
   dns = jsondecode(file("${path.module}/../dns.json"))
-  dns_list = flatten([
-    for zone, services in local.dns : [
-      for service, v in services : {
-        service = service
-        subname = v[0]
-        fqdn    = "${v[0]}.${zone}"
-        zone    = zone
-        ips     = [for host in slice(v, 1, length(v)) : local.servers[host].ip]
+  ips = jsondecode(file("${path.module}/../ips.json"))
+  dns_records = flatten([
+    for zone, services in local.dns.zones : [
+      for service, config in services : {
+        service  = service
+        fqdn     = "${config.subname}.${zone}"
+        zone     = zone
+        subname  = config.subname
+        aliases  = lookup(config, "aliases", [])
+        endpoint = local.dns.endpoints[config.endpoint]
       }
     ]
   ])
-  dns_records = { for r in local.dns_list : r.fqdn => r }
   mailserver_record = one([
-    for r in local.dns_list : r
+    for r in local.dns_records : r
     if r.service == "mailserver"
   ])
   servers = {
     domus = {
       id        = "domus-2026-06-25"
-      ip        = jsondecode(file("${path.module}/../ips.json")).domus
+      ip        = local.ips.domus.ipv4
       ssh_port  = 34971
       sops_file = "${path.module}/../hosts/domus/secrets.yaml"
       luks      = true

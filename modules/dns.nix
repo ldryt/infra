@@ -16,8 +16,8 @@ with lib;
       dns = builtins.fromJSON (builtins.readFile ../dns.json);
 
       recordsByZone = mapAttrs (
-        zone: services: mapAttrs (_: v: "${builtins.head v}.${zone}") services
-      ) dns;
+        zone: services: mapAttrs (_: service: "${service.subname}.${zone}") services
+      ) dns.zones;
 
       allRecords = foldl' (acc: zoneRecords: acc // zoneRecords) { } (attrValues recordsByZone);
     in

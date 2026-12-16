@@ -1,33 +1,32 @@
-resource "desec_rrset" "root_web_aliases" {
-  for_each = {
-    for r in local.dns_list : r.zone => r.ips
-    if r.subname == "www"
-  }
-
-  domain  = each.key
-  subname = ""
-  type    = "A"
-  records = each.value
-  ttl     = 86400
-}
-
-resource "desec_rrset" "servers_subdomains" {
-  for_each = { for k, v in local.servers : k => v.ip }
-
-  domain  = "ldryt.dev"
-  subname = each.key
-  type    = "A"
-  records = [each.value]
-  ttl     = 86400
+locals {
+  address_types = { ipv4 = "A", ipv6 = "AAAA" }
+  address_records = flatten([
+    for r in local.dns_records : [
+      for subname in concat([r.subname], r.aliases) : [
+        for family, type in local.address_types : {
+          fqdn    = subname == "" ? r.zone : "${subname}.${r.zone}"
+          zone    = r.zone
+          subname = subname
+          type    = type
+          records = compact([
+            for host in r.endpoint.hosts : lookup(local.ips[host], family, null)
+          ])
+        } if lookup(r.endpoint, family, true)
+      ]
+    ]
+  ])
 }
 
 resource "desec_rrset" "services_subdomains" {
-  for_each = local.dns_records
+  for_each = {
+    for r in local.address_records : "${r.fqdn}/${r.type}" => r
+    if length(r.records) > 0
+  }
 
   domain  = each.value.zone
   subname = each.value.subname
-  type    = "A"
-  records = each.value.ips
+  type    = each.value.type
+  records = each.value.records
   ttl     = 86400
 }
 

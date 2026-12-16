@@ -7,7 +7,7 @@ let
   common = import ../monitoring/common.nix { };
   monitoring = config.ldryt-infra.monitoring;
   publicIPs = builtins.fromJSON (builtins.readFile ../../ips.json);
-  poolAddress = publicIPs.${config.networking.hostName} or null;
+  poolAddress = publicIPs.${config.networking.hostName}.ipv4 or null;
 in
 {
   services.prometheus.exporters.chrony = lib.mkIf monitoring.enable {
