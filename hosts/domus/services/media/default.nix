@@ -243,6 +243,16 @@ in
     }
   ];
 
+  networking.nftables.tables.media = {
+    family = "inet";
+    content = ''
+      chain forward {
+        type filter hook forward priority filter; policy accept;
+        oifname "wg-br" tcp dport ${toString qbittorrentApi.port} drop
+      }
+    '';
+  };
+
   services.flaresolverr.enable = true;
 
   hardware.graphics.enable = true;
