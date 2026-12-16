@@ -28,11 +28,13 @@
     ];
   };
 
+  networking.firewall.allowedTCPPorts = [ 22000 ];
+  networking.firewall.allowedUDPPorts = [ 22000 ];
+
   services.syncthing = {
     enable = true;
     dataDir = "/var/lib/syncthing/data";
     configDir = "/var/lib/syncthing/config";
-    openDefaultPorts = true;
     key = config.sops.secrets."services/syncthing/key".path;
     cert = config.sops.secrets."services/syncthing/cert".path;
     settings = {
