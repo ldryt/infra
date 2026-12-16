@@ -30,6 +30,7 @@
       - bluez-utils
       - hostapd
       - nftables
+      - socat
       - prometheus-node-exporter
 
 - name: Create automation group
@@ -163,6 +164,7 @@
   loop:
     - etc/tmpfiles.d/clank-linger.conf
     - etc/systemd/system/clank-network.service
+    - etc/systemd/system/domus-netconsole.service
     - etc/systemd/system/hostapd.service.d/clank.conf
   register: clank_host_services
   notify: Restart host services
@@ -210,6 +212,7 @@
     state: started
   loop:
     - clank-network.service
+    - domus-netconsole.service
     - hostapd.service
 
 - name: Enable Node Exporter

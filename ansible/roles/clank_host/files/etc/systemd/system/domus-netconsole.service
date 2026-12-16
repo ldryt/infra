@@ -1,0 +1,14 @@
+[Unit]
+Description=Receive Domus kernel messages
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+DynamicUser=yes
+ExecStart=/usr/bin/socat -u UDP4-RECV:6666,bind=192.168.1.3,range=192.168.1.2/32 STDOUT
+StandardOutput=journal
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

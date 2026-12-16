@@ -18,6 +18,7 @@
     - avahi-daemon
     - bluetooth
     - clank-multipan
+    - domus-netconsole
 
 - name: Reload network isolation
   ansible.builtin.systemd_service:
