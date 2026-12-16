@@ -6,7 +6,10 @@
 let
   common = import ../monitoring/common.nix { };
   monitoring = config.ldryt-infra.monitoring;
-  publicIPs = builtins.fromJSON (builtins.readFile ../../ips.json);
+  ips = builtins.fromJSON (builtins.readFile ../../ips.json);
+  publicIPs = lib.filterAttrs (family: _: family == "ipv4" || family == "ipv6") (
+    ips.${config.networking.hostName} or { }
+  );
   probeDefinitions = address: {
     ntppool = {
       target = "https://www.ntppool.org/scores/${address}/json?limit=1";
@@ -84,6 +87,6 @@ in
           };
         };
       }) (probeDefinitions address)
-    ) (publicIPs.${config.networking.hostName} or { });
+    ) publicIPs;
   };
 }
