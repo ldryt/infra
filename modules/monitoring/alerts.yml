@@ -15,12 +15,17 @@ groups:
         expr: last_over_time(ntppool_score[10m]) < 10
         for: 30m
         annotations:
-          summary: 'NTP Pool score for {{ $labels.instance }} is {{ printf "%.2f" $value }} (below 10 for 30m).'
+          summary: 'NTP Pool score for {{ $labels.instance }} ({{ $labels.ip_family }}) is {{ printf "%.2f" $value }} (below 10 for 30m).'
       - alert: NTPPoolScoreStale
-        expr: up{job="ntppool"} unless on(instance) (time() - ntppool_score_timestamp_seconds < 86400)
+        expr: up{job="ntppool"} unless on(instance, ip_family) (time() - ntppool_score_timestamp_seconds < 86400)
         for: 30m
         annotations:
-          summary: 'NTP Pool on {{ $labels.instance }} has supplied no score from the last 24 hours.'
+          summary: 'NTP Pool on {{ $labels.instance }} ({{ $labels.ip_family }}) has supplied no score from the last 24 hours.'
+      - alert: NTPPoolScrapeFailed
+        expr: up{job=~"ntppool|ntppool-dns"} == 0
+        for: 30m
+        annotations:
+          summary: 'Prometheus has been unable to scrape {{ $labels.job }} on {{ $labels.instance }} ({{ $labels.ip_family }}) for 30m.'
       - alert: RelayUnavailable
         expr: up{job="strelay"} unless on(instance) (strelay_active_sessions >= 0)
         for: 10m
