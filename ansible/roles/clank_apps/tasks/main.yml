@@ -99,19 +99,6 @@
     - edge
   notify: Restart apps
 
-- name: Install Home Assistant startup files
-  ansible.builtin.copy:
-    src: "{{ item.path }}"
-    dest: "/{{ item.path }}"
-    mode: "{{ item.mode | default(omit) }}"
-  loop:
-    - path: srv/automation/home/.local/share/home-assistant-start
-      mode: '0755'
-    - path: srv/automation/home/.local/share/bellows-ezsp-reset.patch
-  loop_control:
-    label: "{{ item.path }}"
-  notify: Restart apps
-
 - name: Synchronize repo-managed Home Assistant files
   ansible.posix.synchronize:
     src: "{{ role_path }}/files/home-assistant/{{ item.src }}/"

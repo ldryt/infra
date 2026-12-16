@@ -8,9 +8,6 @@ Network=internal.network
 NetworkAlias=ha
 Volume=%h/.local/share/home-assistant:/config
 Volume=%h/.local/share/custom_components:/config/custom_components:ro
-Volume=%h/.local/share/home-assistant-start:/usr/local/bin/home-assistant-start:ro
-Volume=%h/.local/share/bellows-ezsp-reset.patch:/usr/local/share/bellows-ezsp-reset.patch:ro
-Entrypoint=/usr/local/bin/home-assistant-start
 Environment=TZ=Europe/Paris HA_DISABLE_LOG_FILE=1
 NoNewPrivileges=true
 DropCapability=NET_RAW

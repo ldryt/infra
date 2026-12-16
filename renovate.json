@@ -24,9 +24,6 @@
       ],
       "matchPackageNames": [
         "ghcr.io/home-assistant/home-assistant"
-      ],
-      "prBodyNotes": [
-        "/!\\ Check the bundled bellows version and that `ansible/roles/clank_apps/files/srv/automation/home/.local/share/bellows-ezsp-reset.patch` still applies before deploying. /!\\"
       ]
     }
   ],
