@@ -9,8 +9,7 @@
       "ipv6": false
     },
     "ntp": {
-      "hosts": ["domus"],
-      "ipv6": false
+      "hosts": ["domus"]
     },
     "turn": {
       "hosts": ["domus"],
