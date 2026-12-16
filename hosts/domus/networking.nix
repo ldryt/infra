@@ -1,8 +1,12 @@
-{ ... }:
+{ lib, ... }:
+let
+  ips = builtins.fromJSON (builtins.readFile ../../ips.json);
+in
 {
+  boot.kernel.sysctl."net.ipv6.conf.all.forwarding" = lib.mkForce 0;
+
   networking = {
     hostName = "domus";
-    enableIPv6 = false;
     useNetworkd = true;
   };
 
@@ -10,7 +14,10 @@
   services.resolved.enable = false;
 
   systemd.network = {
-    networks."99-ethernet-default-dhcp" = {
+    networks."10-lan" = {
+      matchConfig.Name = "enp2s0f3u2u2";
+      networkConfig.DHCP = "yes";
+      address = [ "${ips.domus.ipv6}/128" ];
       dhcpV4Config.UseDNS = false;
       dhcpV6Config.UseDNS = false;
       ipv6AcceptRAConfig.UseDNS = false;

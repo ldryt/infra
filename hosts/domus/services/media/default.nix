@@ -232,6 +232,10 @@ in
     };
   };
 
+  systemd.services.wg.postStart = ''
+    ${pkgs.iproute2}/bin/ip netns exec wg ${pkgs.procps}/bin/sysctl -w net.ipv6.conf.all.disable_ipv6=1
+  '';
+
   vpnNamespaces.wg.portMappings = lib.mkAfter [
     {
       from = config.nixarr.qbittorrent.webuiPort;
