@@ -1,3 +1,5 @@
+ansible_private_key: "{{ lookup('ansible.builtin.env', 'CLANK_SSH_PRIVATE_KEY') }}"
+
 automation_uid: 1100
 automation_storage_uuid: 05da507d-ed5f-434d-bbb5-08275ed5de10
 monitoring_node_address: 192.168.1.3
