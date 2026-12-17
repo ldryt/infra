@@ -96,6 +96,7 @@
           python-android-archive = pkgs.callPackage ./pkgs/python-android/archive.nix {
             python = self.packages.${system}.python-android;
           };
+          wireguard-android = pkgs.callPackage ./pkgs/wireguard-android { };
           sops-keepass = pkgs.callPackage ./pkgs/keepass-wrappers/sops-keepass.nix { };
           tofu-keepass = pkgs.callPackage ./pkgs/keepass-wrappers/tofu-keepass.nix { };
           ansible-keepass = pkgs.callPackage ./pkgs/keepass-wrappers/ansible-keepass.nix { };
