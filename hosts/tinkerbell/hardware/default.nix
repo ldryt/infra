@@ -10,6 +10,7 @@
   imports = [
     ./power.nix
     ./disko.nix
+    ../../../modules/secure-boot.nix
 
     (modulesPath + "/installer/scan/not-detected.nix")
 
@@ -25,10 +26,7 @@
     };
   };
 
-  fileSystems."/swap".neededForBoot = true;
   boot.kernel.sysctl."vm.swappiness" = 5;
-
-  fileSystems."/nix".neededForBoot = true;
 
   services.beesd.filesystems.crypted = {
     spec = "/nix";
@@ -116,35 +114,24 @@
       "tsc=reliable"
     ];
 
-    loader.efi.canTouchEfiVariables = true;
-
     loader.timeout = 0;
-    loader.systemd-boot = {
-      configurationLimit = 4;
-      consoleMode = "auto";
-      memtest86 = {
-        enable = true;
-        sortKey = "z_memtest86";
-      };
+    loader.systemd-boot.memtest86 = {
+      enable = true;
+      sortKey = "z_memtest86";
     };
 
-    # Lanzaboote currently replaces the systemd-boot module
-    # Options from 'config.boot.loader.systemd-boot' are inherited
-    loader.systemd-boot.enable = false;
-    lanzaboote = {
+    # Measured boot supports at most four generations.
+    lanzaboote.configurationLimit = 4;
+    lanzaboote.measuredBoot = {
       enable = true;
-      pkiBundle = "/etc/secureboot";
-      measuredBoot = {
+      pcrs = [
+        0
+        2
+        7
+      ];
+      autoCryptenroll = {
         enable = true;
-        pcrs = [
-          0
-          2
-          7
-        ];
-        autoCryptenroll = {
-          enable = true;
-          device = "/dev/nvme0n1p2";
-        };
+        device = "/dev/nvme0n1p2";
       };
     };
   };
@@ -155,7 +142,6 @@
     "/var/lib/auto-cryptenroll"
     "/var/lib/pcrlock.d"
     "/var/lib/systemd"
-    "/etc/secureboot"
   ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
