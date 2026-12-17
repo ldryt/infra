@@ -6,6 +6,7 @@
 }:
 let
   common = import ./common.nix { };
+  ips = builtins.fromJSON (builtins.readFile ../../ips.json);
   inherit (config.sops) secrets;
   monitoring = config.ldryt-infra.monitoring;
   blackboxTargets = monitoring.blackbox.targets;
@@ -16,6 +17,8 @@ in
     ./json-exporter.nix
   ];
 
+  sops.secrets."system/wireguard/monitoring/privKey".owner = "systemd-network";
+  sops.secrets."system/wireguard/monitoring/sunfishPubKey".owner = "systemd-network";
   sops.secrets."services/grafana/adminPassword".owner = "grafana";
   sops.secrets."services/grafana/secretKey".owner = "grafana";
   sops.secrets."services/grafana/oidc/clientSecret".owner = "grafana";
@@ -41,6 +44,31 @@ in
       user = "prometheus";
     }
   ];
+
+  networking.firewall.allowedUDPPorts = [ common.ports.wireguard ];
+  systemd.network = {
+    netdevs."20-wg0" = {
+      netdevConfig = {
+        Name = "wg0";
+        Kind = "wireguard";
+      };
+      wireguardConfig = {
+        ListenPort = common.ports.wireguard;
+        PrivateKeyFile = secrets."system/wireguard/monitoring/privKey".path;
+        RouteTable = "main";
+      };
+      wireguardPeers = [
+        {
+          PublicKeyFile = secrets."system/wireguard/monitoring/sunfishPubKey".path;
+          AllowedIPs = [ "${ips.sunfish.wireguard.monitoring}/32" ];
+        }
+      ];
+    };
+    networks."20-wg0" = {
+      matchConfig.Name = "wg0";
+      address = [ "${ips.domus.wireguard.monitoring}/32" ];
+    };
+  };
 
   services.prometheus = {
     enable = true;
