@@ -57,3 +57,48 @@
     dest: /data/adb/service.d/sunfish-ssh.sh
     mode: '0700'
     validate: /system/bin/sh -n %s
+
+- name: Validate charge thresholds
+  ansible.builtin.assert:
+    that:
+      - sunfish_charge_start is integer and sunfish_charge_stop is integer
+      - 0 < sunfish_charge_start < sunfish_charge_stop <= 100
+
+- name: Install Magisk charging service
+  ansible.builtin.template:
+    src: data/adb/service.d/sunfish-charge.sh.j2
+    dest: /data/adb/service.d/sunfish-charge.sh
+    mode: '0700'
+    validate: /system/bin/sh -n %s
+
+- name: Read charge thresholds
+  ansible.builtin.command:
+    cmd: cat charge_start_level charge_stop_level
+    chdir: /sys/devices/platform/soc/soc:google,charger
+  register: charge
+  changed_when: false
+  check_mode: false
+
+- name: Apply charge thresholds
+  ansible.builtin.command: /data/adb/service.d/sunfish-charge.sh
+  when: charge.stdout_lines | map('int') | list != [sunfish_charge_start, sunfish_charge_stop]
+
+- name: Read automatic OTA setting
+  ansible.builtin.command: settings get global ota_disable_automatic_update
+  register: ota
+  changed_when: false
+  check_mode: false
+
+- name: Disable automatic OTA installation
+  ansible.builtin.command: settings put global ota_disable_automatic_update 1
+  when: ota.stdout != '1'
+
+- name: Check LineageOS updater
+  ansible.builtin.command: pm list packages -e --user 0 org.lineageos.updater
+  register: updater
+  changed_when: false
+  check_mode: false
+
+- name: Disable LineageOS updater
+  ansible.builtin.command: pm disable-user --user 0 org.lineageos.updater
+  when: "'package:org.lineageos.updater' in updater.stdout_lines"

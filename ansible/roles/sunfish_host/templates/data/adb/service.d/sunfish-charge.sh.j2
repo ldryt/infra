@@ -1,0 +1,6 @@
+#!/system/bin/sh
+cd /sys/devices/platform/soc/soc:google,charger || exit 1
+[ -w charge_start_level ] && [ -w charge_stop_level ] || exit 1
+echo {{ sunfish_charge_start }} > charge_start_level || exit 1
+echo {{ sunfish_charge_stop }} > charge_stop_level || { echo 0 > charge_start_level; exit 1; }
+log -t SunfishCharge "start=$(cat charge_start_level) stop=$(cat charge_stop_level)"
