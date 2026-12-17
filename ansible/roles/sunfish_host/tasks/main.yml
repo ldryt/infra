@@ -45,6 +45,16 @@
   changed_when: false
   check_mode: false
 
+- name: Install Dropbear host key
+  ansible.builtin.copy:
+    content: "{{ dropbear_hostkey | b64decode }}"
+    dest: /data/adb/sunfish/hostkey
+    mode: '0600'
+  vars:
+    dropbear_hostkey: "{{ (lookup('pipe', 'sops --decrypt ' ~ (inventory_dir ~ '/secrets/sunfish.yaml') | quote) | from_yaml).dropbear_hostkey }}"
+  no_log: true
+  diff: false
+
 - name: Install SSH keys
   ansible.builtin.copy:
     src: data/adb/sunfish/.ssh/authorized_keys
