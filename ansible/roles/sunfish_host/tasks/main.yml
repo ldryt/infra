@@ -1,0 +1,59 @@
+- name: Build Sunfish packages
+  ansible.builtin.command:
+    cmd: nix build --no-link --print-out-paths .#python-android-archive .#dropbear-android
+    chdir: "{{ playbook_dir | dirname }}"
+  delegate_to: localhost
+  register: packages
+  changed_when: false
+  check_mode: false
+
+- name: Verify Python and read its Nix hash
+  ansible.builtin.raw: |
+    cd /data/adb/sunfish || exit 1
+    bin/python3 -c 'import zlib; print(open(".python-version").read())'
+  register: installed_python_hash
+  changed_when: false
+  failed_when: false
+  check_mode: false
+
+- name: Install Python
+  vars:
+    archive: "{{ packages.stdout_lines[0] }}"
+    nix_hash: "{{ archive | basename | split('-') | first }}"
+  when: installed_python_hash.rc != 0 or installed_python_hash.stdout | trim != nix_hash
+  block:
+    - name: Extract Python without a remote interpreter
+      ansible.builtin.script:
+        cmd: "{{ archive }}"
+        executable: tar -xozf
+        chdir: /data/adb/sunfish
+
+    - name: Record Python's Nix hash using the new interpreter
+      ansible.builtin.copy:
+        content: "{{ nix_hash }}\n"
+        dest: /data/adb/sunfish/.python-version
+        mode: '0600'
+
+- name: Install Dropbear
+  ansible.builtin.copy:
+    src: "{{ packages.stdout_lines[1] }}/bin/dropbear"
+    dest: /data/adb/sunfish/dropbear
+    mode: '0700'
+
+- name: Verify standalone Dropbear
+  ansible.builtin.command: /data/adb/sunfish/dropbear -V
+  changed_when: false
+  check_mode: false
+
+- name: Install SSH keys
+  ansible.builtin.copy:
+    src: data/adb/sunfish/.ssh/authorized_keys
+    dest: /data/adb/sunfish/.ssh/authorized_keys
+    mode: '0600'
+
+- name: Install Magisk SSH service
+  ansible.builtin.template:
+    src: data/adb/service.d/sunfish-ssh.sh.j2
+    dest: /data/adb/service.d/sunfish-ssh.sh
+    mode: '0700'
+    validate: /system/bin/sh -n %s

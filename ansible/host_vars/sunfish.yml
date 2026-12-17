@@ -1,0 +1,10 @@
+ansible_user: root
+ansible_host: 192.168.1.20
+ansible_port: 2222
+ansible_private_key: "{{ lookup('ansible.builtin.env', 'SUNFISH_SSH_PRIVATE_KEY') }}"
+ansible_ssh_common_args: >-
+  -o HostKeyAlias=sunfish -o StrictHostKeyChecking=yes -o IdentitiesOnly=yes
+ansible_ssh_transfer_method: piped
+ansible_shell_executable: /system/bin/sh
+ansible_python_interpreter: /data/adb/sunfish/bin/python3
+ansible_remote_tmp: /data/adb/sunfish/tmp

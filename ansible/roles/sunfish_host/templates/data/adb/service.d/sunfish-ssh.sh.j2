@@ -1,0 +1,15 @@
+#!/system/bin/sh
+set -eu
+umask 077
+cd /data/adb/sunfish
+exec 0<>ssh.lock
+/system/bin/flock -n 0 || exit 0
+
+echo 'root:*:0:0:root:/data/adb/sunfish:/bin/sh' > passwd
+exec /data/adb/magisk/busybox unshare -m --propagation private /system/bin/sh -ec '
+    mount -o bind passwd /etc/passwd
+    while :; do
+        ./dropbear -F -p {{ ansible_host }}:{{ ansible_port }} -r hostkey -P ssh.pid </dev/null || :
+        sleep 5
+    done
+'

@@ -3,3 +3,6 @@ all:
     automation:
       hosts:
         clank:
+    probes:
+      hosts:
+        sunfish:

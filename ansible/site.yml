@@ -98,3 +98,10 @@
       mode: '0600'
   roles:
     - clank_apps
+
+- name: Provision Sunfish
+  hosts: probes
+  gather_facts: false
+  tags: host
+  roles:
+    - sunfish_host
