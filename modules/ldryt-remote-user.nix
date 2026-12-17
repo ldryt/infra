@@ -4,6 +4,7 @@
   users.users.ldryt = {
     uid = lib.mkDefault 1444;
     isNormalUser = true;
+    linger = true;
     hashedPasswordFile = config.sops.secrets."users/ldryt/hashedPassword".path;
     openssh.authorizedKeys.keyFiles = [ ../hosts/${config.networking.hostName}/ssh/ldryt.pub ];
   };
