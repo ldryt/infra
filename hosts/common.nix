@@ -31,6 +31,10 @@ in
   sops.defaultSopsFile = ./${hostName}/secrets.yaml;
   sops.age.keyFile = "/nix/persist/sops_age_${hostName}.key";
   sops.secrets."users/ldryt/hashedPassword".neededForUsers = true;
+  sops.secrets."users/ldryt/ageKey" = {
+    owner = "ldryt";
+    mode = "0400";
+  };
 
   users.mutableUsers = false;
   users.users.ldryt = {
@@ -46,7 +50,7 @@ in
     users.ldryt = {
       imports = [ ../users/ldryt ];
       sops.defaultSopsFile = ../users/ldryt/secrets/${hostName}.yaml;
-      sops.age.keyFile = "/nix/persist/sops_age_ldryt_${hostName}.key";
+      sops.age.keyFile = config.sops.secrets."users/ldryt/ageKey".path;
     };
   };
 }
