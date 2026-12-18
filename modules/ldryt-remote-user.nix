@@ -8,6 +8,7 @@
     openssh.authorizedKeys.keyFiles = [ ../hosts/${config.networking.hostName}/ssh/ldryt.pub ];
   };
 
+  security.sudo.extraConfig = "Defaults:ldryt timestamp_timeout=0";
   security.sudo.extraRules = [
     {
       users = [ "ldryt" ];
