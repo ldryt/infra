@@ -66,41 +66,21 @@
         "aarch64-darwin"
       ];
       forAllSystems = lib.genAttrs systems;
+      hosts = lib.filterAttrs (_: type: type == "directory") (builtins.readDir ./hosts);
     in
     {
       formatter = forAllSystems (system: nixpkgs.legacyPackages.${system}.nixfmt);
 
-      nixosConfigurations = lib.genAttrs (builtins.attrNames (builtins.readDir ./hosts)) (
-        name:
-        let
-          meta = import (./hosts/${name}/meta.nix) { inherit inputs; };
-          inherit (meta) system;
-        in
+      nixosConfigurations = lib.mapAttrs (
+        hostName: _:
         lib.nixosSystem {
-          inherit system;
-          specialArgs = {
-            inherit inputs self system;
-            pkgs-unstable = inputs.nixpkgs-unstable.legacyPackages.${system};
-            pkgs-master = import nixpkgs-master {
-              inherit system;
-              config.allowUnfree = true;
-            };
-          }
-          // (meta.specialArgs or { });
+          specialArgs = { inherit inputs self hostName; };
           modules = [
-            ./hosts/${name}
-            ./modules/acme.nix
-            ({ lib, pkgs, ... }: {
-              boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
-            })
-            inputs.sops-nix.nixosModules.sops
-            inputs.impermanence.nixosModules.impermanence
-            inputs.home-manager.nixosModules.home-manager
-            { networking.hostName = name; }
-          ]
-          ++ (meta.modules or [ ]);
+            ./hosts/common.nix
+            ./hosts/${hostName}
+          ];
         }
-      );
+      ) hosts;
 
       packages = forAllSystems (
         system:

@@ -1,6 +1,9 @@
-{ config, ... }:
+{ config, inputs, ... }:
 {
   imports = [
+    inputs.nixarr.nixosModules.default
+    inputs.mailserver.nixosModules.mailserver
+
     ./hardware
     ./networking.nix
     ./postgresql.nix

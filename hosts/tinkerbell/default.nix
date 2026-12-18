@@ -1,5 +1,9 @@
-{ ... }:
+{ inputs, pkgs, ... }:
 {
+  _module.args.pkgs-pie = import inputs.nixpkgs-pie.inputs.nixpkgs {
+    system = pkgs.stdenv.hostPlatform.system;
+  };
+
   imports = [
     ../../modules/rclone.nix
     ./hardware
