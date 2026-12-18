@@ -56,7 +56,7 @@ locals {
   servers = {
     bobble = {
       id           = "bobble-2026-12-18"
-      ip           = local.ips.bobble.lan
+      ip           = local.ips.bobble.lan.ipv4
       ssh_port     = 23274
       install_port = 22
       sops_file    = "${path.module}/../hosts/bobble/secrets.yaml"

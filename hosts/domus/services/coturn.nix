@@ -36,8 +36,8 @@ in
       ;
 
     lt-cred-mech = true;
-    listening-ips = [ ips.domus.lan ];
-    relay-ips = [ ips.domus.lan ];
+    listening-ips = [ ips.domus.lan.ipv4 ];
+    relay-ips = [ ips.domus.lan.ipv4 ];
     no-tcp = true;
     no-udp = true;
     no-tcp-relay = true;
@@ -46,7 +46,7 @@ in
     pkey = "${config.security.acme.certs.${realm}.directory}/key.pem";
 
     extraConfig = ''
-      external-ip=${ips.domus.ipv4}/${ips.domus.lan}
+      external-ip=${ips.domus.ipv4}/${ips.domus.lan.ipv4}
       ${lib.concatMapStringsSep "\n" (ip: "denied-peer-ip=${ip}") [
         "0.0.0.0-0.255.255.255"
         "10.0.0.0-10.255.255.255"
