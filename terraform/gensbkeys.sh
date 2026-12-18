@@ -1,6 +1,7 @@
 #! /usr/bin/env nix-shell
 #! nix-shell -i bash -p sbctl
 set -euo pipefail
+umask 077
 
 out="$PWD/secureboot"
 mkdir -p "$out"
@@ -17,4 +18,4 @@ rm -f "$out/sbctl.conf" "$out/files.json"
 
 find "$out"
 
-tar -cz -C secureboot . | base64 -w0 > "$out/all.b64"
+tar -cz -C "$out" GUID keys | base64 -w0 > "$out/all.b64"
