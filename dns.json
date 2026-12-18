@@ -15,6 +15,14 @@
       "hosts": ["domus"],
       "ipv6": false
     },
+    "bobble": {
+      "hosts": ["bobble"],
+      "ipv6": false
+    },
+    "clank": {
+      "hosts": ["clank"],
+      "lan": true
+    },
     "domus": {
       "hosts": ["domus"],
       "ipv6": false
@@ -22,6 +30,9 @@
   },
   "zones": {
     "ldryt.dev": {
+      "home-assistant": {"subname": "ha", "endpoint": "clank"},
+      "pikvm-domus": {"subname": "kvm.domus", "endpoint": "clank"},
+      "pikvm-bobble": {"subname": "kvm.bobble", "endpoint": "clank"},
       "ldryt-web": {"subname": "www", "endpoint": "web", "aliases": [""]},
       "authelia": {"subname": "auth", "endpoint": "web"},
       "archiveteam": {"subname": "archiveteam", "endpoint": "web"},
@@ -47,6 +58,7 @@
       "seerr": {"subname": "request.watch", "endpoint": "web"},
       "nix-cache": {"subname": "nix-cache", "endpoint": "web"},
       "mirrors": {"subname": "mirrors", "endpoint": "web"},
+      "bobble": {"subname": "bobble", "endpoint": "bobble"},
       "domus": {"subname": "domus", "endpoint": "domus"}
     },
     "lucasladreyt.eu": {

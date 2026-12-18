@@ -9,7 +9,8 @@ locals {
           subname = subname
           type    = type
           records = compact([
-            for host in r.endpoint.hosts : lookup(local.ips[host], family, null)
+            for host in r.endpoint.hosts : lookup(r.endpoint, "lan", false) ?
+            lookup(local.ips[host].lan, family, null) : lookup(local.ips[host], family, null)
           ])
         } if lookup(r.endpoint, family, true)
       ]
