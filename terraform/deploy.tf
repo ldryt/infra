@@ -13,6 +13,7 @@ module "deploy" {
   target_user        = "colon"
   deployment_ssh_key = nonsensitive(data.sops_file.secrets[each.key].data["nixos-anywhere.deploy.colon.sshKey"])
 
+  install_port    = lookup(each.value, "install_port", null)
   install_user    = lookup(each.value, "install_user", "root")
   install_ssh_key = nonsensitive(data.sops_file.secrets[each.key].data["nixos-anywhere.install.sshKey"])
 
