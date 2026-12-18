@@ -19,8 +19,6 @@ in
   };
 
   networking = {
-    hostName = "domus";
-    useNetworkd = true;
     nftables.tables.domus-forward = {
       family = "inet";
       content = ''

@@ -31,8 +31,7 @@
 
     ./monitoring.nix
     ../../modules/nginx.nix
-    ../../modules/openssh.nix
-    ../../modules/nix-settings.nix
+    ../../modules/server.nix
     ../../modules/fail2ban.nix
     ../../modules/archiveteam
     ../../modules/syncthing-relay
@@ -43,8 +42,6 @@
     ../../modules/ntp-pool
 
     ../../modules/colon-user.nix
-    ../../modules/ldryt-remote-user.nix
-    ../../modules/impermanence.nix
     ../../modules/rclone.nix
     ../../modules/backups.nix
     ../../modules/dns.nix
@@ -102,8 +99,6 @@
   programs.ssh.knownHostsFiles = [ ./ssh/known_hosts ];
 
   services.openssh.ports = [ 34971 ];
-
-  time.timeZone = "Europe/Paris";
 
   system.stateVersion = "25.11";
 }

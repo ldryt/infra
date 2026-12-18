@@ -10,7 +10,6 @@
   ];
 
   networking = {
-    hostName = "tinkerbell";
     networkmanager = {
       enable = true;
       wifi = {
