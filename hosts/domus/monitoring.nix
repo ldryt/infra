@@ -1,3 +1,4 @@
+{ config, ... }:
 {
   imports = [ ../../modules/monitoring/server.nix ];
 
@@ -18,7 +19,8 @@
   ];
 
   ldryt-infra.monitoring.blackbox.targets.http_clank_api = [
-    "https://pikvm.ldryt.dev/api/info"
-    "https://ha.ldryt.dev:48448/api/"
+    "https://${config.ldryt-infra.dns.records.pikvm-bobble}/api/info"
+    "https://${config.ldryt-infra.dns.records.pikvm-domus}/api/info"
+    "https://${config.ldryt-infra.dns.records.home-assistant}:48448/api/"
   ];
 }
