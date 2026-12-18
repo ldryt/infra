@@ -1,6 +1,6 @@
 - name: Build Sunfish packages
   ansible.builtin.command:
-    cmd: nix build --no-link --print-out-paths .#python-android-archive .#dropbear-android
+    cmd: nix build --no-link --print-out-paths .#python-android-archive .#dropbear-android .#wireguard-android
     chdir: "{{ playbook_dir | dirname }}"
   delegate_to: localhost
   register: packages
@@ -47,11 +47,9 @@
 
 - name: Install Dropbear host key
   ansible.builtin.copy:
-    content: "{{ dropbear_hostkey | b64decode }}"
+    content: "{{ sunfish_secrets.system.dropbear.hostkey | b64decode }}"
     dest: /data/adb/sunfish/hostkey
     mode: '0600'
-  vars:
-    dropbear_hostkey: "{{ (lookup('pipe', 'sops --decrypt ' ~ (inventory_dir ~ '/secrets/sunfish.yaml') | quote) | from_yaml).dropbear_hostkey }}"
   no_log: true
   diff: false
 
@@ -61,12 +59,32 @@
     dest: /data/adb/sunfish/.ssh/authorized_keys
     mode: '0600'
 
-- name: Install Magisk SSH service
+- name: Install WireGuard
+  ansible.builtin.copy:
+    src: "{{ packages.stdout_lines[2] }}/bin/{{ item }}"
+    dest: "/data/adb/sunfish/bin/{{ item }}"
+    mode: '0700'
+  loop:
+    - wireguard-go
+    - wg
+
+- name: Configure WireGuard
   ansible.builtin.template:
-    src: data/adb/service.d/sunfish-ssh.sh.j2
-    dest: /data/adb/service.d/sunfish-ssh.sh
+    src: data/adb/sunfish/wg0.conf.j2
+    dest: /data/adb/sunfish/wg0.conf
+    mode: '0600'
+  no_log: true
+  diff: false
+
+- name: Install Magisk network services
+  ansible.builtin.template:
+    src: "data/adb/service.d/sunfish-{{ item }}.sh.j2"
+    dest: "/data/adb/service.d/sunfish-{{ item }}.sh"
     mode: '0700'
     validate: /system/bin/sh -n %s
+  loop:
+    - wireguard
+    - ssh
 
 - name: Validate charge thresholds
   ansible.builtin.assert:

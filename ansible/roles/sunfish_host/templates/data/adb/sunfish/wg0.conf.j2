@@ -1,0 +1,8 @@
+[Interface]
+PrivateKey = {{ sunfish_secrets.system.wireguard.monitoring.privKey }}
+
+[Peer]
+PublicKey = {{ sunfish_secrets.system.wireguard.monitoring.domusPubKey }}
+Endpoint = {{ sunfish_ips.domus.ipv4 }}:51827
+AllowedIPs = {{ sunfish_ips.domus.wireguard.monitoring }}/32
+PersistentKeepalive = 25

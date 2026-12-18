@@ -8,8 +8,14 @@ exec 0<>ssh.lock
 echo 'root:*:0:0:root:/data/adb/sunfish:/bin/sh' > passwd
 exec /data/adb/magisk/busybox unshare -m --propagation private /system/bin/sh -ec '
     mount -o bind passwd /etc/passwd
-    while :; do
-        ./dropbear -F -p {{ ansible_host }}:{{ ansible_port }} -r hostkey -P ssh.pid </dev/null || :
-        sleep 5
+    listen() {
+        while :; do
+            ./dropbear -F -p "$1:{{ ansible_port }}" -r hostkey -P "ssh-$1.pid" </dev/null || :
+            sleep 5
+        done
+    }
+    for addr in {{ [ansible_host, sunfish_ips.sunfish.wireguard.monitoring] | unique | join(' ') }}; do
+        listen "$addr" &
     done
+    wait
 '

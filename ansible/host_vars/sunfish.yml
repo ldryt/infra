@@ -9,5 +9,8 @@ ansible_shell_executable: /system/bin/sh
 ansible_python_interpreter: /data/adb/sunfish/bin/python3
 ansible_remote_tmp: /data/adb/sunfish/tmp
 
+sunfish_ips: "{{ lookup('file', inventory_dir ~ '/../ips.json') | from_json }}"
+sunfish_secrets: "{{ lookup('pipe', 'sops --decrypt ' ~ (inventory_dir ~ '/secrets/sunfish.yaml') | quote) | from_yaml }}"
+
 sunfish_charge_start: 45
 sunfish_charge_stop: 50
