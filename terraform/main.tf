@@ -55,19 +55,21 @@ locals {
   ])
   servers = {
     bobble = {
-      id           = "bobble-2026-12-18"
-      ip           = local.ips.bobble.lan.ipv4
-      ssh_port     = 23274
-      install_port = 22
-      sops_file    = "${path.module}/../hosts/bobble/secrets.yaml"
-      luks         = true
+      ip       = local.ips.bobble.lan.ipv4
+      ssh_port = 23274
+      install = {
+        id   = "bobble-2026-12-18"
+        port = 22
+        luks = true
+      }
     }
     domus = {
-      id        = "domus-2026-06-25"
-      ip        = local.ips.domus.ipv4
-      ssh_port  = 34971
-      sops_file = "${path.module}/../hosts/domus/secrets.yaml"
-      luks      = true
+      ip       = local.ips.domus.ipv4
+      ssh_port = 34971
+      install = {
+        id   = "domus-2026-06-25"
+        luks = true
+      }
     }
   }
 }
