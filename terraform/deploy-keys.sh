@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-set -xeu
+set -euo pipefail
 
 mkdir -p ./nix/persist
 
