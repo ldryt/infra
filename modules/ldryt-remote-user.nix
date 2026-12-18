@@ -1,4 +1,4 @@
-{ config, lib, pkgs, ... }:
+{ config, lib, ... }:
 {
   sops.secrets."users/ldryt/hashedPassword".neededForUsers = true;
   users.users.ldryt = {
@@ -36,23 +36,4 @@
   ];
 
   programs.mosh.enable = true;
-  programs.tmux.enable = true;
-
-  systemd.services.ldryt-tmux = {
-    description = "Start ldryt persistent tmux session";
-    wantedBy = [ "multi-user.target" ];
-    restartIfChanged = false;
-    unitConfig.RequiresMountsFor = [ "/home/ldryt" ];
-    serviceConfig = {
-      Type = "oneshot";
-      User = "ldryt";
-      Group = "users";
-      RemainAfterExit = true;
-      ExecStart = pkgs.writeShellScript "start-ldryt-tmux" ''
-        if ! ${pkgs.tmux}/bin/tmux has-session -t =remote 2>/dev/null; then
-          ${pkgs.tmux}/bin/tmux new-session -d -s remote
-        fi
-      '';
-    };
-  };
 }
