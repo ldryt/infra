@@ -28,6 +28,11 @@ in
 
   networking.hostName = hostName;
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+  boot.binfmt = lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 {
+    emulatedSystems = [ "aarch64-linux" ];
+    preferStaticEmulators = true;
+  };
+
   sops.defaultSopsFile = ./${hostName}/secrets.yaml;
   sops.age.keyFile = "/nix/persist/sops_age_${hostName}.key";
   sops.secrets."users/ldryt/hashedPassword".neededForUsers = true;

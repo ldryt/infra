@@ -46,11 +46,6 @@
   };
   systemd.services."beesd@crypted".unitConfig.ConditionACPower = true;
 
-  boot.binfmt = {
-    emulatedSystems = [ "aarch64-linux" ];
-    preferStaticEmulators = true;
-  };
-
   services.fwupd.enable = true;
 
   services.fprintd.enable = true;
