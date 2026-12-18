@@ -9,6 +9,4 @@
 
   networking.useNetworkd = true;
   time.timeZone = "UTC";
-
-  users.mutableUsers = false;
 }

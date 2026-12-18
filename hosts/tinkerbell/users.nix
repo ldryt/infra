@@ -8,10 +8,7 @@
 {
   home-manager = {
     backupFileExtension = "backup";
-    users.ldryt.imports = [
-      ../../users/ldryt
-      ../../users/ldryt/desktop.nix
-    ];
+    users.ldryt.imports = [ ../../users/ldryt/desktop.nix ];
     extraSpecialArgs = {
       inherit pkgs-unstable;
       firefox-addons = inputs.firefox-addons;
@@ -25,21 +22,15 @@
     requires = [ "home-manager-ldryt.service" ];
   };
 
-  sops.secrets."users/ldryt/hashedPassword".neededForUsers = true;
-  users = {
-    mutableUsers = false;
-    users.ldryt = {
-      description = "Lucas Ladreyt";
-      isNormalUser = true;
-      extraGroups = [
-        "wheel"
-        "networkmanager"
-        "disk"
-        "vboxusers"
-        "docker"
-      ];
-      hashedPasswordFile = config.sops.secrets."users/ldryt/hashedPassword".path;
-    };
+  users.users.ldryt = {
+    description = "Lucas Ladreyt";
+    extraGroups = [
+      "wheel"
+      "networkmanager"
+      "disk"
+      "vboxusers"
+      "docker"
+    ];
   };
   nix.settings.trusted-users = [ config.users.users.ldryt.name ];
 }

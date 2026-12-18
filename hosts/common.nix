@@ -1,4 +1,5 @@
 {
+  config,
   hostName,
   inputs,
   lib,
@@ -29,17 +30,23 @@ in
   boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
   sops.defaultSopsFile = ./${hostName}/secrets.yaml;
   sops.age.keyFile = "/nix/persist/sops_age_${hostName}.key";
+  sops.secrets."users/ldryt/hashedPassword".neededForUsers = true;
+
+  users.mutableUsers = false;
+  users.users.ldryt = {
+    isNormalUser = true;
+    hashedPasswordFile = config.sops.secrets."users/ldryt/hashedPassword".path;
+  };
 
   home-manager = {
     useGlobalPkgs = true;
     useUserPackages = true;
     extraSpecialArgs = { inherit inputs pkgs-master; };
-    sharedModules = [
-      inputs.sops-nix.homeManagerModules.sops
-      ({ config, ... }: {
-        sops.defaultSopsFile = ../users/${config.home.username}/secrets/${hostName}.yaml;
-        sops.age.keyFile = "/nix/persist/sops_age_${config.home.username}_${hostName}.key";
-      })
-    ];
+    sharedModules = [ inputs.sops-nix.homeManagerModules.sops ];
+    users.ldryt = {
+      imports = [ ../users/ldryt ];
+      sops.defaultSopsFile = ../users/ldryt/secrets/${hostName}.yaml;
+      sops.age.keyFile = "/nix/persist/sops_age_ldryt_${hostName}.key";
+    };
   };
 }
