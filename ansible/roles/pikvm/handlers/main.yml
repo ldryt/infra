@@ -5,3 +5,7 @@
   loop:
     - kvmd
     - kvmd-nginx
+
+- name: Apply PiKVM EDID
+  ansible.builtin.command: /usr/bin/kvmd-edidconf --clear --apply
+  changed_when: true

@@ -16,6 +16,14 @@
     validate: /usr/bin/kvmd --override-config %s --dump-config
   notify: Restart PiKVM
 
+# Bobble's UEFI-only Visual BIOS shows a black screen with the V2 default of 720p.
+- name: Prefer 1280x1024 at 60 Hz for PiKVM capture
+  ansible.builtin.copy:
+    src: etc/kvmd/tc358743-edid.hex
+    dest: /etc/kvmd/tc358743-edid.hex
+    validate: /usr/bin/kvmd-edidconf --edid %s
+  notify: Apply PiKVM EDID
+
 - name: Configure PiKVM certificate
   ansible.builtin.import_role:
     name: acme
