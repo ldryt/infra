@@ -30,8 +30,8 @@ in
     after = [ "init-shlink-network.service" ];
   };
 
-  sops.secrets."services/shlink/server/env".owner = config.users.users.colon.name;
-  sops.secrets."services/shlink/db/env".owner = config.users.users.colon.name;
+  sops.secrets."services/shlink/server/env" = { };
+  sops.secrets."services/shlink/db/env" = { };
   virtualisation.oci-containers.containers = {
     "shlink-server" = {
       hostname = "shlink-server";
