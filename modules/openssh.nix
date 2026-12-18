@@ -2,7 +2,6 @@
 {
   services.openssh = {
     enable = true;
-    openFirewall = true;
     hostKeys = [
       {
         type = "mldsa44-ed25519";
@@ -22,10 +21,6 @@
       KbdInteractiveAuthentication = false;
       PermitRootLogin = "no";
       DisableForwarding = true;
-      AllowTcpForwarding = "no";
-      AllowAgentForwarding = false;
-      AllowStreamLocalForwarding = "no";
-      X11Forwarding = false;
     };
   };
 
