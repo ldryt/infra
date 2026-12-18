@@ -8,7 +8,7 @@
   ];
 
   networking.useNetworkd = true;
-  time.timeZone = "Europe/Paris";
+  time.timeZone = "UTC";
 
   users.mutableUsers = false;
 }
