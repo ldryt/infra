@@ -41,7 +41,6 @@
     ../../modules/libvirt.nix
     ../../modules/ntp-pool
 
-    ../../modules/colon-user.nix
     ../../modules/rclone.nix
     ../../modules/backups.nix
     ../../modules/dns.nix

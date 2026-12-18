@@ -1,44 +1,31 @@
+{ config, pkgs, ... }:
 {
-  config,
-  inputs,
-  lib,
-  pkgs-master,
-  ...
-}:
-let
-  cfg = config.ldryt-infra.users.colon;
-in
-{
-  options.ldryt-infra.users.colon = {
-    enable = lib.mkEnableOption "colon user";
-    uid = lib.mkOption {
-      type = lib.types.nullOr lib.types.int;
-      default = null;
-    };
-    authorizedKeys = lib.mkOption {
-      type = lib.types.listOf lib.types.str;
-      default = [ ];
-    };
+  users.groups.colon = { };
+  users.users.colon = {
+    description = "OpenTofu deployment account";
+    isSystemUser = true;
+    group = "colon";
+    extraGroups = [ "wheel" ];
+    shell = pkgs.bashInteractive;
+    openssh.authorizedKeys.keyFiles = [ ../hosts/${config.networking.hostName}/ssh/colon.pub ];
   };
 
-  config = lib.mkIf cfg.enable {
-    home-manager = {
-      useGlobalPkgs = true;
-      useUserPackages = true;
-      users.colon = import ../users/colon;
-      extraSpecialArgs = { inherit inputs pkgs-master; };
-    };
+  services.openssh.extraConfig = ''
+    Match User colon
+        PermitTTY no
+    Match All
+  '';
 
-    sops.secrets."users/colon/hashedPassword".neededForUsers = true;
-    users.mutableUsers = false;
-    users.users.colon = {
-      uid = lib.mkIf (cfg.uid != null) cfg.uid;
-      isNormalUser = true;
-      extraGroups = [ "wheel" ];
-      hashedPasswordFile = config.sops.secrets."users/colon/hashedPassword".path;
-      openssh.authorizedKeys.keys = cfg.authorizedKeys;
-    };
-    security.sudo.wheelNeedsPassword = false;
-    nix.settings.trusted-users = [ "colon" ];
-  };
+  nix.settings.trusted-users = [ "colon" ];
+  security.sudo.extraRules = [
+    {
+      users = [ "colon" ];
+      commands = [
+        {
+          command = "ALL";
+          options = [ "NOPASSWD" ];
+        }
+      ];
+    }
+  ];
 }
