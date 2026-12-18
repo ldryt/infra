@@ -27,7 +27,8 @@ in
   };
 
   networking.hostName = hostName;
-  boot.kernelPackages = lib.mkDefault pkgs.linuxPackages_latest;
+  # Let mkDefault take precedence
+  boot.kernelPackages = lib.mkOverride 1100 pkgs.linuxPackages_latest;
   boot.binfmt = lib.mkIf pkgs.stdenv.hostPlatform.isx86_64 {
     emulatedSystems = [ "aarch64-linux" ];
     preferStaticEmulators = true;
