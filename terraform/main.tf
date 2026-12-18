@@ -63,6 +63,10 @@ locals {
         luks = true
       }
     }
+    clank = {
+      ip       = local.ips.clank.lan.ipv4
+      ssh_port = 22
+    }
     domus = {
       ip       = local.ips.domus.ipv4
       ssh_port = 34971
