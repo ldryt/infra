@@ -52,9 +52,6 @@
 
   nixpkgs.config.allowUnfree = true;
 
-  sops.defaultSopsFile = ./secrets.yaml;
-  sops.age.keyFile = "/nix/persist/sops_age_domus.key";
-
   ldryt-infra.rclone.mounts = {
     onedrive = { };
     gdrive = { };
