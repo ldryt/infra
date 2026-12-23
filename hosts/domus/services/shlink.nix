@@ -19,7 +19,7 @@ in
   sops.secrets."services/shlink/server/env" = { };
   virtualisation.oci-containers.containers.shlink = {
     # renovate: datasource=docker depName=ghcr.io/getshlink/shlink
-    image = "ghcr.io/getshlink/shlink:5.1.9@sha256:248d38c8d7fdba90d9e0c3c7ea9e73ef73ec9f54f7f46faf8f369153cc889aab";
+    image = "ghcr.io/getshlink/shlink:5.2.1@sha256:541d6ac3d3465e82588b716a48b3aa0d43ae5fec7c8b01ec78e8b185bef651f1";
     environment = {
       DEFAULT_DOMAIN = config.ldryt-infra.dns.zone;
       IS_HTTPS_ENABLED = "true";
