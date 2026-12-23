@@ -69,6 +69,7 @@ rec {
         else
           {
             method = "disabled";
+            routing-rule1 = "priority 100 from ::/0 type prohibit";
           };
       wireguard = {
         inherit mtu;
