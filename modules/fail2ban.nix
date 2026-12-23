@@ -50,7 +50,7 @@
 
   environment.etc."fail2ban/filter.d/portscan.conf".text = ''
     [Definition]
-    failregex = ^.*refused connection: IN=.* SRC=<HOST>.* DPT=(?!(?:80|443|22000)(?:\s|$))\d+(?:\s|$)
+    failregex = ^.*refused connection: IN=.* SRC=<HOST> .* DPT=\d+(?:\s|$)
     journalmatch = _TRANSPORT=kernel
   '';
 }
