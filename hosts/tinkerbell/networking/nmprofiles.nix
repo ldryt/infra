@@ -19,9 +19,9 @@ in
     profiles = {
       wg_GNB = mkWireguard {
         name = "wg_GNB";
-        ipv4Address = "192.168.27.65/32";
+        ipv4Address = "192.168.27.67/32";
         privateKey = "$wg_GNB_PRIVATE_KEY";
-        peerPubKey = "auwq1FbYBSiMBTktf105iLyIv6CRPIK5KGy9zvdVNhE=";
+        peerPubKey = "$wg_GNB_PUBLIC_KEY";
         endpoint = "$wg_GNB_ENDPOINT";
         allowedIPs = "0.0.0.0/0;192.168.27.64/27;192.168.0.0/24;";
         presharedKey = "$wg_GNB_PRESHARED_KEY";
@@ -31,7 +31,7 @@ in
         name = "wg_ORY";
         ipv4Address = "192.168.27.65/32";
         privateKey = "$wg_ORY_PRIVATE_KEY";
-        peerPubKey = "J+mdhyF9Qk4I7R7NbF++bGW6rNI7qQVx/DnrX5cihno=";
+        peerPubKey = "$wg_ORY_PUBLIC_KEY";
         endpoint = "$wg_ORY_ENDPOINT";
         allowedIPs = "0.0.0.0/0;192.168.27.64/27;192.168.1.0/24;";
         presharedKey = "$wg_ORY_PRESHARED_KEY";
@@ -66,8 +66,8 @@ in
             inherit name;
             ipv4Address = "10.129.91.56/32";
             ipv6Address = "fd7d:76ee:e68f:a993:e8c:b8cd:a814:4024/128";
-            privateKey = "$wg_AMS_PRIVATE_KEY";
-            presharedKey = "$wg_AMS_PRESHARED_KEY";
+            privateKey = "$wg_Air_PRIVATE_KEY";
+            presharedKey = "$wg_Air_PRESHARED_KEY";
             peerPubKey = "PyLCXAQT8KkM4T+dUsOQfn+Ub3pGxfGlxkIApuig+hk=";
             endpoint = "${region}.vpn.airdns.org:1637";
             allowedIPs = "0.0.0.0/0;::/0";
