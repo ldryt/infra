@@ -28,6 +28,19 @@ in
 
   services.nginx.virtualHosts."${config.ldryt-infra.dns.zone}".locations."/link/".proxyPass = "http://${bind}";
 
+  services.nginx.virtualHosts."${config.ldryt-infra.dns.records.shlink}" = {
+    enableACME = true;
+    forceSSL = true;
+    root = pkgs.fetchzip rec {
+      # renovate: datasource=github-releases depName=getshlink/shlink-web-client extractVersion=^v(?<version>[0-9.]+)$
+      version = "4.9.1";
+      pname = "shlink-web-client";
+      url = "https://github.com/getshlink/shlink-web-client/releases/download/v${version}/shlink-web-client_${version}_dist.zip";
+      hash = "sha256-UhkMIZYDebfySs/X7y04Gq3a+YiyLD9Oouo7k/mxPGc=";
+    };
+    locations."/".tryFiles = "$uri $uri/ /index.html";
+  };
+
   sops.secrets."backups/restic/repos/shlink/password" = { };
   ldryt-infra.backups.repos.shlink = {
     passwordFile = config.sops.secrets."backups/restic/repos/shlink/password".path;

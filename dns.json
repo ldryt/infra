@@ -39,6 +39,7 @@
       "calibre-web": {"subname": "calibre", "endpoint": "web"},
       "adguardhome": {"subname": "dns", "endpoint": "web"},
       "wallabag": {"subname": "wallabag", "endpoint": "web"},
+      "shlink": {"subname": "shlink", "endpoint": "web"},
       "radarr": {"subname": "radarr.watch", "endpoint": "web"},
       "sonarr": {"subname": "sonarr.watch", "endpoint": "web"},
       "prowlarr": {"subname": "prowlarr.watch", "endpoint": "web"},
