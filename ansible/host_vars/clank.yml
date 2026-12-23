@@ -9,7 +9,7 @@ automation_images:
   # renovate: datasource=docker depName=ghcr.io/home-assistant/home-assistant
   home_assistant: ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae
   # renovate: datasource=docker depName=ghcr.io/matter-js/matterjs-server
-  matter: ghcr.io/matter-js/matterjs-server:1.6.1@sha256:5591f9f65926ca4b13b34cfd9c9888cb9d9ee9f147fe0b04c8e025cbeeee0eb7
+  matter: ghcr.io/matter-js/matterjs-server:1.6.2@sha256:586a52ccca1f6818f852751c0df6668a5111fc25384bb24478a27b566b994dbb
   # renovate: datasource=docker depName=docker.io/library/nginx
   gateway: docker.io/library/nginx:1.31-alpine@sha256:25a0ee122bb000ec1286aa01f6dd34c8e01fb1a2c730e723398c513093cdc2c8
   # renovate: datasource=docker depName=ghcr.io/bokub/ha-linky-aarch64
