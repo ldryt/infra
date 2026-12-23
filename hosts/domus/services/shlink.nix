@@ -1,99 +1,37 @@
 { config, pkgs, ... }:
 let
-  subfolder = "link";
-  podmanNetwork = "shlink-network";
-  internalPort = "44086";
-  backupsTmpDir = "/tmp/shlink_backup";
+  dataDir = "/var/lib/shlink";
+  bind = "127.0.0.1:44086";
 in
 {
-  systemd.services.init-shlink-network = {
-    description = "Create the network named ${podmanNetwork}.";
-    after = [ "network.target" ];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig.Type = "oneshot";
-    serviceConfig.RemainAfterExit = true;
-    script = ''
-      check=$(${pkgs.podman}/bin/podman network ls | grep "${podmanNetwork}" || true)
-      if [ -z "$check" ];
-        then ${pkgs.podman}/bin/podman network create ${podmanNetwork}
-        else echo "${podmanNetwork} already exists in podman"
-      fi
-    '';
-  };
-
-  systemd.services.podman-shlink-server = {
-    requires = [ "init-shlink-network.service" ];
-    after = [ "init-shlink-network.service" ];
-  };
-  systemd.services.podman-shlink-db = {
-    requires = [ "init-shlink-network.service" ];
-    after = [ "init-shlink-network.service" ];
-  };
+  ldryt-infra.persist.directories = [
+    {
+      directory = dataDir;
+      mode = "0700";
+    }
+  ];
+  systemd.tmpfiles.rules = [ "d ${dataDir}/data 0700 1001 1001 -" ];
 
   sops.secrets."services/shlink/server/env" = { };
-  sops.secrets."services/shlink/db/env" = { };
-  virtualisation.oci-containers.containers = {
-    "shlink-server" = {
-      hostname = "shlink-server";
-      # renovate: datasource=docker depName=ghcr.io/shlinkio/shlink
-      image = "ghcr.io/shlinkio/shlink:5.1.9@sha256:248d38c8d7fdba90d9e0c3c7ea9e73ef73ec9f54f7f46faf8f369153cc889aab";
-      environment = {
-        DEFAULT_DOMAIN = config.ldryt-infra.dns.zone;
-        IS_HTTPS_ENABLED = "true";
-        BASE_PATH = "/${subfolder}";
-        DB_DRIVER = "postgres";
-        DB_HOST = "shlink-db";
-        DB_NAME = config.virtualisation.oci-containers.containers.shlink-db.environment.POSTGRES_DB;
-        DB_USER = config.virtualisation.oci-containers.containers.shlink-db.environment.POSTGRES_USER;
-      };
-      environmentFiles = [
-        config.sops.secrets."services/shlink/server/env".path
-        config.sops.secrets."services/shlink/db/env".path
-      ];
-      ports = [ "127.0.0.1:${internalPort}:8080" ];
-      dependsOn = [ "shlink-db" ];
-      extraOptions = [ "--network=${podmanNetwork}" ];
+  virtualisation.oci-containers.containers.shlink = {
+    # renovate: datasource=docker depName=ghcr.io/getshlink/shlink
+    image = "ghcr.io/getshlink/shlink:5.1.9@sha256:248d38c8d7fdba90d9e0c3c7ea9e73ef73ec9f54f7f46faf8f369153cc889aab";
+    environment = {
+      DEFAULT_DOMAIN = config.ldryt-infra.dns.zone;
+      IS_HTTPS_ENABLED = "true";
+      BASE_PATH = "/link";
     };
-    "shlink-db" = {
-      hostname = "shlink-db";
-      # renovate: datasource=docker depName=postgres
-      image = "docker.io/library/postgres:16.16@sha256:a58e0deb74f7f4e9241cabc21dc18b9ba9d1e6d311fe099edbfd52fc8692c811";
-      environment = {
-        POSTGRES_USER = "postgres";
-        POSTGRES_DB = "shlink";
-      };
-      environmentFiles = [ config.sops.secrets."services/shlink/db/env".path ];
-      volumes = [ "shlink-db-data:/var/lib/postgresql/data" ];
-      extraOptions = [ "--network=${podmanNetwork}" ];
-    };
+    environmentFiles = [ config.sops.secrets."services/shlink/server/env".path ];
+    ports = [ "${bind}:8080" ];
+    volumes = [ "${dataDir}/data:/etc/shlink/data" ];
   };
 
-  services.nginx.virtualHosts."${config.ldryt-infra.dns.zone}" = {
-    enableACME = true;
-    forceSSL = true;
-    locations."= /${subfolder}".proxyPass = "http://127.0.0.1:${internalPort}";
-    locations."^~ /${subfolder}/".proxyPass = "http://127.0.0.1:${internalPort}";
-  };
+  services.nginx.virtualHosts."${config.ldryt-infra.dns.zone}".locations."/link/".proxyPass = "http://${bind}";
 
   sops.secrets."backups/restic/repos/shlink/password" = { };
   ldryt-infra.backups.repos.shlink = {
     passwordFile = config.sops.secrets."backups/restic/repos/shlink/password".path;
-    paths = [ backupsTmpDir ];
-    backupPrepareCommand = ''
-      ${pkgs.bash}/bin/bash -c '
-        set -euo pipefail
-        if ! mkdir -p "${backupsTmpDir}"; then
-          echo "Could not create backup folder '${backupsTmpDir}'" >&2
-          exit 1
-        fi
-
-        ${pkgs.podman}/bin/podman exec shlink-db \
-          pg_dumpall -c -U ${config.virtualisation.oci-containers.containers.shlink-db.environment.POSTGRES_USER} | \
-          ${pkgs.gzip}/bin/gzip > "${backupsTmpDir}/shlink-db-dump.sql.gz"
-      '
-    '';
-    backupCleanupCommand = ''
-      ${pkgs.bash}/bin/bash -c 'rm -rf "${backupsTmpDir}"'
-    '';
+    paths = [ "/tmp/shlink.sqlite" ];
+    backupPrepareCommand = "${pkgs.sqlite}/bin/sqlite3 -readonly ${dataDir}/data/database.sqlite '.backup /tmp/shlink.sqlite'";
   };
 }
