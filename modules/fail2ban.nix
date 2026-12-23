@@ -20,6 +20,8 @@
       "82.65.203.15"
       "82.67.219.252"
       "49.12.97.63"
+      "2a01:e0a:a4c:e2b0::/61"
+      "2a01:e0a:abd:acd0::/61"
     ];
     banaction = config.services.fail2ban.banaction-allports;
     maxretry = 1;
