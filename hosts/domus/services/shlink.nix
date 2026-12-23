@@ -10,7 +10,11 @@ in
       mode = "0700";
     }
   ];
-  systemd.tmpfiles.rules = [ "d ${dataDir}/data 0700 1001 1001 -" ];
+
+  systemd.services.podman-shlink = {
+    unitConfig.RequiresMountsFor = [ dataDir ];
+    preStart = "mkdir -p -m 0700 ${dataDir}/data";
+  };
 
   sops.secrets."services/shlink/server/env" = { };
   virtualisation.oci-containers.containers.shlink = {
@@ -23,7 +27,7 @@ in
     };
     environmentFiles = [ config.sops.secrets."services/shlink/server/env".path ];
     ports = [ "${bind}:8080" ];
-    volumes = [ "${dataDir}/data:/etc/shlink/data" ];
+    volumes = [ "${dataDir}/data:/etc/shlink/data:U" ];
   };
 
   services.nginx.virtualHosts."${config.ldryt-infra.dns.zone}".locations."/link/".proxyPass = "http://${bind}";
