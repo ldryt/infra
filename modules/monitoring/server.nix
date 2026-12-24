@@ -47,9 +47,9 @@ in
 
   networking.firewall.allowedUDPPorts = [ common.ports.wireguard ];
   systemd.network = {
-    netdevs."20-wg0" = {
+    netdevs."20-wg-monitor" = {
       netdevConfig = {
-        Name = "wg0";
+        Name = "wg-monitor";
         Kind = "wireguard";
       };
       wireguardConfig = {
@@ -64,8 +64,8 @@ in
         }
       ];
     };
-    networks."20-wg0" = {
-      matchConfig.Name = "wg0";
+    networks."20-wg-monitor" = {
+      matchConfig.Name = "wg-monitor";
       address = [ "${ips.domus.wireguard.monitoring}/32" ];
     };
   };
