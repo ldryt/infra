@@ -3,6 +3,6 @@
   "version": "1.0.0",
   "private": true,
   "dependencies": {
-    "pi-web-search": "1.7.0"
+    "pi-web-search": "2.0.0"
   }
 }
