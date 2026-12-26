@@ -76,7 +76,7 @@
   no_log: true
   diff: false
 
-- name: Install Magisk network services
+- name: Install Magisk background services
   ansible.builtin.template:
     src: "data/adb/service.d/sunfish-{{ item }}.sh.j2"
     dest: "/data/adb/service.d/sunfish-{{ item }}.sh"
@@ -85,6 +85,7 @@
   loop:
     - wireguard
     - ssh
+    - awake
 
 - name: Validate charge thresholds
   ansible.builtin.assert:
