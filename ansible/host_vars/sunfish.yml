@@ -1,5 +1,5 @@
 ansible_user: root
-ansible_host: 192.168.1.5
+ansible_host: "{{ sunfish_ips.sunfish.wireguard.monitoring }}"
 ansible_port: 2222
 ansible_private_key: "{{ lookup('ansible.builtin.env', 'SUNFISH_SSH_PRIVATE_KEY') }}"
 ansible_ssh_common_args: >-
