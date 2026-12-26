@@ -11,6 +11,7 @@
     }
   },
   "sunfish": {
+    "lan": "192.168.1.5",
     "wireguard": {
       "monitoring": "10.51.27.2"
     }

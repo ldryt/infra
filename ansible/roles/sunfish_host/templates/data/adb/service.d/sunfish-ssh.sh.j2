@@ -14,7 +14,7 @@ exec /data/adb/magisk/busybox unshare -m --propagation private /system/bin/sh -e
             sleep 5
         done
     }
-    for addr in {{ [ansible_host, sunfish_ips.sunfish.wireguard.monitoring] | unique | join(' ') }}; do
+    for addr in {{ sunfish_ips.sunfish.lan }} {{ sunfish_ips.sunfish.wireguard.monitoring }}; do
         listen "$addr" &
     done
     wait
