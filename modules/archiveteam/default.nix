@@ -7,7 +7,7 @@
     backend = lib.mkDefault "podman";
     containers.archiveteam-warrior = {
       # renovate: datasource=docker depName=atdr.meo.ws/archiveteam/warrior-dockerfile
-      image = "atdr.meo.ws/archiveteam/warrior-dockerfile:latest@sha256:5bd365a81be65760e98bdd72ad5fee4eeb06c756eac50ef39fba6d6120c117b7";
+      image = "atdr.meo.ws/archiveteam/warrior-dockerfile:latest@sha256:5f026fbbf17917f3e761aba3917274db97f4ee4c4bb9e825a027c8f09f39b7fc";
       environment.SELECTED_PROJECT = lib.mkDefault "auto";
       ports = [ "127.0.0.1:8001:8001" ];
       volumes = [ "/mnt/archiveteam/projects:/home/warrior/data/projects" ];
