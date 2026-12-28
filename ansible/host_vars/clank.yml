@@ -7,7 +7,7 @@ monitoring_node_port: 44191
 monitoring_server_address: 192.168.1.2
 automation_images:
   # renovate: datasource=docker depName=ghcr.io/home-assistant/home-assistant
-  home_assistant: ghcr.io/home-assistant/home-assistant:2026.12.3@sha256:fa89e5dd48140095bf5294949a4c8fdf5fd1bcf25bd2ef5b94638a68a140bbae
+  home_assistant: ghcr.io/home-assistant/home-assistant:2026.12.4@sha256:c3df3045f5b54ba0d889fe0f584284fb0c0feb249e2cfd93c1908e831d6cbfea
   # renovate: datasource=docker depName=ghcr.io/matter-js/matterjs-server
   matter: ghcr.io/matter-js/matterjs-server:1.6.2@sha256:586a52ccca1f6818f852751c0df6668a5111fc25384bb24478a27b566b994dbb
   # renovate: datasource=docker depName=docker.io/library/nginx
