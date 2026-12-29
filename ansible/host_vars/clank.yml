@@ -15,7 +15,7 @@ automation_images:
   # renovate: datasource=docker depName=ghcr.io/bokub/ha-linky-aarch64
   linky: ghcr.io/bokub/ha-linky-aarch64:1.9.0@sha256:f5d38ff05baa18e63b253fa352de32011687c12effe2ca586fc45e697bfe0d0e
   # renovate: datasource=docker depName=ghcr.io/esphome/esphome
-  esphome: ghcr.io/esphome/esphome:2026.12.2@sha256:6596d8931619ece3991554348e69607a4e88918fe0ad4e37bf0d1ec985079e50
+  esphome: ghcr.io/esphome/esphome:2026.12.3@sha256:6a4a60c9780e7a5c008a4db1ace5b2329cb1e022a0042838b4850c0b2daf1567
   # renovate: datasource=docker depName=docker.io/b2un0/silabs-multipan-docker
   multipan: docker.io/b2un0/silabs-multipan-docker:2.4.5@sha256:e02f3bb5051cfc72b65f1bedfbf3049c7fd60283bbe79455c540d7940e1c3b55
 automation_custom_components:
